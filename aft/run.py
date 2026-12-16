@@ -212,7 +212,12 @@ def seeds(phase, task):
         lock = json.loads((ROOT / "results" / "lock.json").read_text())
         if lock["calibration"][task] != sha(CALIBRATION / f"{task}.json"):
             raise ValueError("calibration changed")
-        return range(START[task], START[task] + lock["n"])
+        if lock["protocol"] != sha(ROOT / "docs" / "protocol.md"):
+            raise ValueError("protocol changed")
+        planned = range(START[task], START[task] + lock["n"])
+        if lock["tasks"][task]["seeds"] != list(planned):
+            raise ValueError("confirmation seeds changed")
+        return planned
     return [51]
 
 
