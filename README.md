@@ -24,13 +24,13 @@ Deficits are clean accuracy minus patched accuracy over 12 matched updates. A pa
 
 In a [separate replication](results/replication/contrasts.csv) with new questions and 33 addition and 40 routing pairs, replacing the exposed archive with a same-age clean archive gained 1.85 and 4.71 points. Changing the source of proposals from exposed to clean for identical recipients gained 0.26 and 1.49 points. The recipients differ across these experiments, so the two effects cannot be added. Rolling back and regenerating cost 14.21 and 3.25 points versus patching over the same horizon.
 
-Two [exploratory controls](results/streams/summary.csv) used the recorded proposal streams. Removing invalid replay improved expected accuracy by 1.33 points on addition and 2.36 on routing compared with removing the same number of rows from the same ages at random. Clean donors still helped by 0.28 and 1.46 points after matching the number of valid training examples per update.
+Two [exploratory controls](results/streams/summary.csv) used the proposal streams recorded after the eight-round shortcut fault. Removing invalid replay improved expected accuracy by 1.33 points on addition and 2.36 on routing compared with removing the same number of rows from the same ages at random. Clean donors still helped by 0.28 and 1.46 points after matching the number of valid training examples per update.
 
 The frozen audit-and-yield rule trailed the strongest pilot-selected fixed action at equal recovery opportunities and under a cumulative budget charging audits. [All repair comparisons](results/tables/repairs.csv) include nonrecoveries and shortfalls. Compute is a priced count of generation, fitting and checks.
 
 ## Check a result
 
-With Python 3.10 or newer, run this from the repository root or from the unpacked lightweight outcomes archive.
+With Python 3.10 or newer, run this from the repository root or from the unpacked [lightweight outcomes archive](https://github.com/nazeeh111/After-the-Fix/releases/download/v1.0.0/verifier-repair-outcomes.tar.gz).
 
 ```sh
 python3 scripts/compare.py --out work/comparison.csv

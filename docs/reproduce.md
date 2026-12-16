@@ -146,3 +146,9 @@ cmp results/streams/seeds.csv work/controlled/seeds.csv
 ```
 
 A second invocation of either `run` checks existing complete files and resumes from the first incomplete unit. Use `python scripts/rebuild_extras.py --series streams` to recheck a single auxiliary table family. Replace `streams` by `matched`, `replication` or `qwen` for the others.
+
+## Build the small outcomes archive
+
+Run `python scripts/package.py` from a Git checkout with Python 3.12 or newer. It reads the committed revision, builds the small archive under `work/release`, unpacks it and checks all 289 outcome digests, the 40 repair rows and both sets of paper table macros. The same directory receives the committed paper and source bundle plus `SHA256SUMS`. The archive includes round records for all series. Full predictions and checkpoints stay in the Git checkout.
+
+To repeat all exploratory fits from a clean checkout, use the full `aft.matched run` and `aft.streams run` commands above and the gate, run and report commands in the [frozen readout instructions](../extension/README.md). With identical CPU libraries, the newly produced Qwen and joint-admission directories can be checked against their respective published counterparts with `diff -rq`. A full refit of the readout reuses the shipped feature table. Recreating that table requires the public underlying model.
