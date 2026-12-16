@@ -2,7 +2,7 @@
 
 **When does correcting a verifier restore recursive self-training?** We train two open-weight neural models on multi-step addition and graph routing, introduce faulty acceptance, then correct only the checks of new answers. Every earlier acceptance remains eligible for replay unless a repair explicitly changes the archive.
 
-[Read the paper](output/pdf/verifier-repair.pdf) · [LaTeX source](output/pdf/verifier-repair-source.tar.gz) · [Reproduce the study](docs/reproduce.md) · [Read the data](docs/records.md)
+[Read the paper](output/pdf/verifier-repair.pdf) · [LaTeX source](output/pdf/verifier-repair-source.tar.gz) · [Outcomes](output/data/verifier-repair-outcomes.tar.gz) · [Checksums](output/SHA256SUMS) · [Reproduce the study](docs/reproduce.md) · [Read the data](docs/records.md)
 
 ## A short fault can have a delayed cost
 
@@ -30,7 +30,7 @@ The frozen audit-and-yield rule trailed the strongest pilot-selected fixed actio
 
 ## Check a result
 
-With Python 3.10 or newer, run this from the repository root or from the unpacked [lightweight outcomes archive](https://github.com/nazeeh111/After-the-Fix/releases/download/v1.0.0/verifier-repair-outcomes.tar.gz).
+With Python 3.10 or newer, run this from the repository root or from the unpacked [lightweight outcomes archive](output/data/verifier-repair-outcomes.tar.gz).
 
 ```sh
 python3 scripts/compare.py --out work/comparison.csv

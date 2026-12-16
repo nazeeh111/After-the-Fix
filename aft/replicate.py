@@ -273,7 +273,7 @@ def size(root):
     return {"tasks": plans, "alpha": ALPHA, "effect": 0.04, "protocol": sha(PLAN)}
 
 
-def report(root, plan):
+def report(root, plan, out=None):
     if size(root) != plan:
         raise ValueError("replication lock changed")
     raw, detail, stats = [], [], []
@@ -297,9 +297,11 @@ def report(root, plan):
             row = {"task": task, "contrast": label, **ci, **f, "status": status}
             stats.append(row)
             print(row, flush=True)
-    table(root / "contrasts.csv", stats)
-    table(root / "paired.csv", raw)
-    table(root / "branches.csv", detail)
+    out = out or root
+    out.mkdir(parents=True, exist_ok=True)
+    table(out / "contrasts.csv", stats)
+    table(out / "paired.csv", raw)
+    table(out / "branches.csv", detail)
 
 
 def main():
@@ -308,7 +310,10 @@ def main():
     p.add_argument("--root", type=Path, default=ROOT / "results" / "replication")
     p.add_argument("--task", choices=("add", "route"))
     p.add_argument("--seed", type=int)
+    p.add_argument("--out", type=Path, help="separate destination for report tables")
     args = p.parse_args()
+    if args.out and args.stage != "report":
+        p.error("--out is only used for report")
     root = args.root
     planfile = root / "lock.json"
     if args.stage == "size":
@@ -329,7 +334,7 @@ def main():
         if plan != size(root):
             raise ValueError("replication plan differs from pilot recomputation")
         if args.stage == "report":
-            report(root, plan)
+            report(root, plan, args.out)
             return
     for task in [args.task] if args.task else list(FIRST):
         ids = PILOT if pilot else plan["tasks"][task]["seeds"]

@@ -3,10 +3,13 @@
 import gzip
 import hashlib
 import json
+import tarfile
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+from scripts import rebuild_extras
 from scripts.check_data import UNITS, payload
 from scripts.package import include
 
@@ -14,6 +17,52 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Delivery(unittest.TestCase):
+    def test_packaged_downloads_match_repository(self):
+        checks = (ROOT / "output/SHA256SUMS").read_text().splitlines()
+        self.assertEqual(len(checks), 3)
+        for row in checks:
+            digest, path = row.split("  ")
+            self.assertEqual(
+                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest
+            )
+        archive = ROOT / "output/data/verifier-repair-outcomes.tar.gz"
+        with tarfile.open(archive, "r:gz") as tar:
+            members = tar.getmembers()
+            self.assertEqual(
+                sum(m.name.endswith("/outcomes.json.gz") for m in members), 289
+            )
+            for member in members:
+                base, name = member.name.split("/", 1)
+                self.assertTrue(member.isfile())
+                self.assertEqual(base, "verifier-repair-outcomes")
+                if name in ("REVISION", "README.md"):
+                    continue
+                self.assertTrue(include(name), name)
+                self.assertEqual(
+                    tar.extractfile(member).read(), (ROOT / name).read_bytes(), name
+                )
+
+    def test_report_destination_is_separate(self):
+        with self.assertRaisesRegex(ValueError, "outside results"):
+            rebuild_extras.reproduce("replication", ROOT / "results")
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp)
+
+            def check(args, **kwargs):
+                source = Path(args[args.index("--root") + 1])
+                dest = Path(args[args.index("--out") + 1])
+                self.assertEqual(source, ROOT / "results" / "replication")
+                self.assertEqual(dest, output / "replication")
+                self.assertFalse(any(dest.iterdir()))
+                for name in ("paired.csv", "branches.csv", "contrasts.csv"):
+                    (dest / name).write_bytes((source / name).read_bytes())
+
+            with patch.object(
+                rebuild_extras.subprocess, "run", side_effect=check
+            ) as run:
+                rebuild_extras.reproduce("replication", output)
+                run.assert_called_once()
+
     def test_readers_get_outcomes_from_each_series(self):
         for section, (_, starts, _, _, _) in UNITS.items():
             name = f"results/{section}/add/{starts[0]}/"

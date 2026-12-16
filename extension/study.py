@@ -222,7 +222,7 @@ def metrics(result):
     return values
 
 
-def report(root):
+def report(root, out=None):
     details, summary = [], []
     for task, first in START.items():
         spec = json.loads((root / task / "gate.json").read_text())
@@ -252,17 +252,22 @@ def report(root):
                 print(row)
             summary.append(row)
     if summary:
-        table(root / "seeds.csv", details)
-        table(root / "summary.csv", summary)
+        out = out or root
+        out.mkdir(parents=True, exist_ok=True)
+        table(out / "seeds.csv", details)
+        table(out / "summary.csv", summary)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("gate", "run", "report"))
     p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--out", type=Path, help="separate destination for report tables")
     a = p.parse_args()
+    if a.out and a.stage != "report":
+        p.error("--out is only used for report")
     if a.stage == "report":
-        report(a.root)
+        report(a.root, a.out)
         return
     check_table()
     for task, first in START.items():

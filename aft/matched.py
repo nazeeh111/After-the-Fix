@@ -233,7 +233,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("run", "report", "replay"))
     p.add_argument("--root", type=Path, default=ROOT / "results" / "matched")
+    p.add_argument("--out", type=Path, help="separate destination for report tables")
     args = p.parse_args()
+    if args.out and args.stage != "report":
+        p.error("--out is only used for report")
     rows = []
     stats = []
     for task, first in STARTS.items():
@@ -276,8 +279,10 @@ def main():
                         }
                     )
     if args.stage == "report":
-        table(args.root / "seeds.csv", rows)
-        table(args.root / "summary.csv", stats)
+        out = args.out or args.root
+        out.mkdir(parents=True, exist_ok=True)
+        table(out / "seeds.csv", rows)
+        table(out / "summary.csv", stats)
         print([r for r in stats if r["metric"] == "difference"])
 
 

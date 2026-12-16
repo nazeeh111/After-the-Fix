@@ -38,7 +38,7 @@ For the stand-alone figure command use
 python -m aft.figures --tables results/tables --out work/figures
 ```
 
-The script writes vector PDF and PNG copies. Rebuild the manuscript table macros from the published results with `python scripts/exhibits.py` and `python scripts/supplement.py`. The table generators read saved numerical results. `make exhibits` regenerates both macro files in the output tree and checks them against the manuscript. `make extra-tables` redirects the four additional reporting commands into temporary folders and compares every output CSV. Figures do not require a TeX installation.
+The script writes vector PDF and PNG copies. Rebuild the manuscript table macros from the published results with `python scripts/exhibits.py` and `python scripts/supplement.py`. The table generators read saved numerical results. `make exhibits` regenerates both macro files in the output tree and checks them against the manuscript. `make extra-tables` gives the four additional reporting commands separate output folders and compares every output CSV. No linked input trees or disposable workspace directories are needed. Figures do not require a TeX installation.
 
 ## Verify the actual runs
 
@@ -148,6 +148,8 @@ cmp results/streams/seeds.csv work/controlled/seeds.csv
 A second invocation of either `run` checks existing complete files and resumes from the first incomplete unit. Use `python scripts/rebuild_extras.py --series streams` to recheck a single auxiliary table family. Replace `streams` by `matched`, `replication` or `qwen` for the others.
 
 ## Build the small outcomes archive
+
+The [versioned archive](../output/data/verifier-repair-outcomes.tar.gz) contains the revision of its inputs in `REVISION`. The [input commit](https://github.com/nazeeh111/After-the-Fix/commit/e2991cbfebdf1862726ed782ea4d61a2e878f23b) fixes the complete experiment, paper and packaging code. A subsequent commit includes the resulting file and its checksum. From the repository root, `shasum -a 256 -c output/SHA256SUMS` checks the compact outcomes, paper and source. To reproduce the compact archive byte for byte, run the packager at the input commit. Packaging a later revision records its new commit ID.
 
 Run `python scripts/package.py` from a Git checkout with Python 3.12 or newer. It reads the committed revision, builds the small archive under `work/release`, unpacks it and checks all 289 outcome digests, the 40 repair rows and both sets of paper table macros. The same directory receives the committed paper and source bundle plus `SHA256SUMS`. The archive includes round records for all series. Full predictions and checkpoints stay in the Git checkout.
 
