@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from aft.analyze import interval
+from aft.caps import component_endpoint
 from aft.endpoints import BUDGETS, CELLS, paired_effects
 from aft.exact import probability
 from aft.model import address, contexts
@@ -64,6 +65,15 @@ class Analysis(unittest.TestCase):
                     p += mass
             self.assertAlmostEqual(total, 1.0)
             self.assertAlmostEqual(p, probability(task, x, ref, dist)[0])
+
+    def test_component_caps(self):
+        rows = [{"attempts": 512, "fitted": 127, "updates": 1}] * 23
+        self.assertEqual(component_endpoint(rows, 0, 0), 17)
+        self.assertEqual(component_endpoint(rows, 192, 0), 16)
+        self.assertEqual(component_endpoint(rows, 192, 256), 17)
+        self.assertEqual(component_endpoint(rows, 1024, 0), 15)
+        self.assertEqual(component_endpoint(rows, 1025, 0), 14)
+        self.assertEqual(component_endpoint(rows, 1025, 511), 15)
 
     def test_receipts_reject_truncation(self):
         with TemporaryDirectory() as tmp:

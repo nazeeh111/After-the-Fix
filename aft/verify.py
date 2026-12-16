@@ -24,7 +24,7 @@ def same(observed, expected, message):
 def inspect_unit(folder):
     data = load_unit(folder)
     validate(data)
-    task, seed = data["task"], data["seed"]
+    task = data["task"]
     d = design(task)
     if data["calibration_sha256"] != sha(CALIBRATION / f"{task}.json") or data[
         "rates"
@@ -34,13 +34,20 @@ def inspect_unit(folder):
         "test" if data["phase"] == "confirm" else "dev"
     ):
         raise ValueError("wrong evaluation panel")
+    refs = panels(task, data["split"], data["size"])
+    return inspect_evidence(folder, data, d, refs, DELAYS, audit=True)
+
+
+def inspect_evidence(folder, data, d, refs, ages, audit):
+    """Check the shared data schema independently of trial arm selection."""
+    task, seed = data["task"], data["seed"]
+    same(data["size"], PANEL, "panel size")
     with np.load(folder / "predictions.npz", allow_pickle=False) as z:
         arrays = {k: z[k] for k in z.files}
     same(fingerprint(arrays), data["prediction_digest"], "prediction hash")
     rows = data["rows"]
     for k, v in arrays.items():
         same(len(v), len(rows) - int(k != "panel_xor"), f"missing {k}")
-    refs = panels(task, data["split"], data["size"])
     preds = unpack_panels(arrays)
     for field, y in preds.items():
         name, x, truth = refs["target" if field == "greedy" else field]
@@ -111,6 +118,9 @@ def inspect_unit(folder):
         new = np.column_stack((x[chosen], y[chosen], np.full(len(chosen), t), chosen))
         live[path] = np.concatenate([old, new])
         fields = {
+            "attempts": len(x),
+            "shortfall": d.fresh - len(new),
+            "replay_shortfall": d.replay - len(replay),
             "valid": correct.sum(),
             "accepted": passing.sum(),
             "false_accepted": (passing & ~correct).sum(),
@@ -129,17 +139,17 @@ def inspect_unit(folder):
             archives["fork"] = live[path]
         if path in ("clean", *FAULTS):
             age = t - d.prefix
-            if age in DELAYS:
+            if age in ages:
                 archives[f"{path}_{age}"] = live[path]
                 proposal_by_key[path, age] = (x, y)
-            if age == max(DELAYS) + HORIZON:
+            if age == max(ages) + HORIZON:
                 archives[f"{path}_end"] = live[path]
         if "." in path:
             age = int(path.split(".")[1])
             if t == d.prefix + age + HORIZON:
                 archives[path] = live[path]
-    for fault in FAULTS:
-        for age in DELAYS:
+    for fault in FAULTS if audit else ():
+        for age in ages:
             spec = data["conditions"][f"{fault}.{age}"]
             diag = spec["diagnostic"]
             suspect = archives[f"{fault}_{age}"][len(archives["fork"]) :]
