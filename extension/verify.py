@@ -96,7 +96,7 @@ def main():
             same(data["seed"], seed, "wrong seed")
             same(data["task"], task, "wrong task")
             if seed == first and args.retrain_first:
-                with TemporaryDirectory(dir=args.root) as temp:
+                with TemporaryDirectory() as temp:
                     dest = Path(temp) / "fresh"
                     simulate(spec, seed, dest)
                     if load_unit(dest) != data:

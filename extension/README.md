@@ -36,3 +36,5 @@ python -m extension.study report --root work/qwen
 ```
 
 The development gate evaluates clean learning before allowing a verifier fault. It retains failed warm starts. A nonpassing task has a gate record and no downstream comparison. If a task passes, its units store offsets from the frozen output layer, optimizer moments, archives and generated traces in the same non-executable array formats as the main study. The response table plus the original local context index fully determine the frozen forward pass used by a unit. Testing efficiency in this finite alphabet says little about the cost of unrestricted decoding.
+
+To verify the study's saved response table and completed units, run `python -m extension.verify --root results/qwen --retrain-first`. This verifies the original digit distribution at zero correction, gate selection, panel scores, proposal and replay decisions, state fingerprints, terminal predictions and one complete independent refit for each eligible task. The model inputs and raw output logits stay separate from the primary study.

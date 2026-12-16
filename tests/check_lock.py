@@ -11,11 +11,11 @@ from scipy.special import ndtr
 from scipy.stats import chi2, t
 
 
-def power(n, s):
+def power(n, s, alpha=0.025):
     if s == 0:
         return 1.0
     df = n - 1
-    c = t.ppf(0.9875, df)
+    c = t.ppf(1 - alpha / 2, df)
     delta = 0.04 * math.sqrt(n) / s
 
     def integrand(z):
@@ -95,5 +95,47 @@ def check(root):
     assert lock["n"] == min(64, max([24] + requirements))
 
 
+def check_followup(root):
+    spec = json.loads((root / "replication" / "lock.json").read_text())
+    alpha = 0.05 / 6
+    contrasts = {
+        "archive": ("exposed_clean", "patch"),
+        "generator": ("feed_clean", "feed_exposed"),
+        "rollback": ("rollback", "patch"),
+    }
+    for task, first in (("add", 5001), ("route", 6001)):
+        plan = spec["tasks"][task]
+        paired = {k: [] for k in contrasts}
+        for seed in range(301, 313):
+            with gzip.open(
+                root / "replication" / "pilot" / task / str(seed) / "outcomes.json.gz",
+                "rt",
+            ) as f:
+                rows = json.load(f)["rows"]
+            grouped = {}
+            for r in rows:
+                grouped.setdefault(r["path"], []).append(r["target"])
+            for k, (a, b) in contrasts.items():
+                x = grouped["shortcut.8." + a]
+                y = grouped["shortcut.8." + b]
+                assert len(x) == len(y) == 12
+                paired[k].append(mean(u - v for u, v in zip(x, y, strict=True)))
+        ns = []
+        for k, vals in paired.items():
+            entry = plan["estimates"][k]
+            upper = stdev(vals) * math.sqrt(11 / chi2.ppf(0.2, 11))
+            n = entry["required"]
+            assert math.isclose(upper, entry["upper_sd"], abs_tol=1e-12)
+            assert n == 2 or power(n - 1, upper, alpha) < 0.8
+            assert power(n, upper, alpha) >= 0.8
+            assert abs(power(plan["n"], upper, alpha) - entry["power"]) < 1e-7
+            ns.append(n)
+        assert plan["n"] == min(80, max([24] + ns))
+        assert plan["seeds"] == list(range(first, first + plan["n"]))
+        print(task, "follow-up requirements", ns, "planned", plan["n"])
+
+
 if __name__ == "__main__":
     check(Path("results"))
+    if (Path("results") / "replication" / "lock.json").is_file():
+        check_followup(Path("results"))

@@ -64,6 +64,35 @@ def recovery(gaps, discovery):
     }
 
 
+def starting_row(g, fault, delay, action):
+    """Actual post-intervention recipient, before the first new update."""
+    if action in ("clean", "clean_exposed"):
+        return g["clean"][delay - 1]
+    if action.startswith("feed_") or action == "rollback":
+        return g["prefix"][-1]
+    return g[fault][delay - 1]
+
+
+def recovery_profile(g, fault, delay, action, gaps):
+    clean = g["clean"][delay - 1]["target"]
+    incident = clean - g[fault][delay - 1]["target"]
+    start = clean - starting_row(g, fault, delay, action)["target"]
+    # Fixed repairs are evaluated from discovery before acting. A separate
+    # diagnostic recipient has its own starting accuracy.
+    diagnostic = action in (
+        "clean",
+        "clean_exposed",
+        "exposed_clean",
+    ) or action.startswith("feed_")
+    result = recovery(gaps, start if diagnostic else incident)
+    result.update(
+        incident_gap=incident,
+        start_gap=start,
+        maintained_from_start=int(max(start, max(gaps)) <= MARGIN),
+    )
+    return result
+
+
 def affordable(d, prefix, rows, charges, price):
     limit = cap(d, price)
     start = warm_work(d) + sum(work(r, price) for r in prefix) + price * charges
@@ -107,7 +136,6 @@ def cell(data, g, fault, delay):
     d = design(data["task"])
     clean = g["clean"][delay : delay + HORIZON]
     old = g["prefix"][1:] + g[fault][:delay]
-    discovery = g["clean"][delay - 1]["target"] - old[-1]["target"]
     result = {}
     for action in (*spec["rechecks"], "persistent", "adaptive", "clean"):
         actual = diag["action"] if action == "adaptive" else action
@@ -122,7 +150,7 @@ def cell(data, g, fault, delay):
         else:
             rows = g[f"{key}.{actual}"]
         gaps = [ref["target"] - r["target"] for ref, r in zip(clean, rows, strict=True)]
-        stat = recovery(gaps, discovery if actual != "clean" else 0)
+        stat = recovery_profile(g, fault, delay, actual, gaps)
         k = stat["restricted"]
         stat.update(
             {

@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from .analyze import interval, table
-from .endpoints import paths, recovery
+from .endpoints import paths, recovery_profile
 from .loop import design, initial, step
 from .model import decode, eval_draws, evaluate
 from .policy import EXCHANGES, GENERATORS, HORIZON, PANEL, PILOT
@@ -73,8 +73,21 @@ def score(net, task, seed, pilot):
     return stats, pred
 
 
+def pilot_digest(task, seed):
+    plan = json.loads((ROOT / "results" / "lock.json").read_text())
+    expected = plan["tasks"][task]["outcomes"][str(seed)]
+    if (
+        sha(ROOT / "results" / "pilot" / task / str(seed) / "outcomes.json.gz")
+        != expected
+    ):
+        raise ValueError("original pilot does not match the original sizing lock")
+    return expected
+
+
 def simulate(d, seed, pilot, dest, restart=None):
     source = ROOT / "results" / "pilot" / d.task / str(seed)
+    if pilot:
+        pilot_digest(d.task, seed)
     origin = load_unit(source) if pilot else None
     branch_source = source if pilot else restart
     base = (
@@ -210,8 +223,7 @@ def effects(data):
             else (g["shortcut"][AGE:] if a == "persistent" else g["shortcut.8." + a])
         )
         gaps = [c["target"] - r["target"] for c, r in zip(clean, rows, strict=True)]
-        disc = g["clean"][AGE - 1]["target"] - g["shortcut"][AGE - 1]["target"]
-        profile = recovery(gaps, 0 if a == "clean" else disc)
+        profile = recovery_profile(g, "shortcut", AGE, a, gaps)
         measures[a] = {
             **profile,
             "score": float(np.mean([r["target"] for r in rows])),
@@ -232,9 +244,7 @@ def load_checked(folder, task, seed, pilot):
     identity = ("replication_pilot" if pilot else "replication", task, seed, sha(PLAN))
     if (d["phase"], d["task"], d["seed"], d["protocol"]) != identity:
         raise ValueError("unexpected replication unit")
-    if pilot and d["original"] != sha(
-        ROOT / "results" / "pilot" / task / str(seed) / "outcomes.json.gz"
-    ):
+    if pilot and d["original"] != pilot_digest(task, seed):
         raise ValueError("original pilot changed")
     return d
 
@@ -316,8 +326,8 @@ def main():
     pilot = args.stage == "pilot"
     if not pilot:
         plan = json.loads(planfile.read_text())
-        if plan["protocol"] != sha(PLAN):
-            raise ValueError("plan changed")
+        if plan != size(root):
+            raise ValueError("replication plan differs from pilot recomputation")
         if args.stage == "report":
             report(root, plan)
             return
@@ -329,7 +339,7 @@ def main():
             folder = root / ("pilot" if pilot else "confirm") / task / str(seed)
             if args.stage == "replay":
                 actual = load_checked(folder, task, seed, False)
-                with TemporaryDirectory(dir=root) as tmp:
+                with TemporaryDirectory() as tmp:
                     result = simulate(design(task), seed, False, Path(tmp), folder)
                     if result != actual:
                         raise ValueError("replication replay diverged")

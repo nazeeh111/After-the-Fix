@@ -20,6 +20,7 @@ from .endpoints import (
     exposure,
     paired_effects,
     paths,
+    starting_row,
     summarize_unit,
 )
 from .policy import FIXED, HORIZON, START, WINDOW
@@ -93,7 +94,12 @@ def event_curves(groups, cond, summary):
         elif a == "persistent":
             seq = groups[fault][delay - 1 : delay + HORIZON]
         else:
-            seq = [groups[fault][delay - 1]] + groups[f"{fault}.{delay}.{actual}"]
+            initial = (
+                starting_row(groups, fault, delay, actual)
+                if actual.startswith("feed_") or actual == "clean_exposed"
+                else groups[fault][delay - 1]
+            )
+            seq = [initial] + groups[f"{fault}.{delay}.{actual}"]
         start = 0
         if a in ("clean", "persistent", "patch"):
             branch = "clean" if a == "clean" else fault
