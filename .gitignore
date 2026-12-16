@@ -1,0 +1,16 @@
+.venv/
+work/
+tmp/
+.cache/
+.stackplus-review/
+.aris/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.env
+.env.*
+*.log
+*.aux
+*.out
