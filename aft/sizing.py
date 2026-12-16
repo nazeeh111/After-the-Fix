@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.integrate import quad
+from scipy.special import ndtr
 from scipy.stats import chi2, nct, t
 
 from .endpoints import BUDGETS, paired_effects, summarize_unit
@@ -24,7 +26,23 @@ def power(n, sd, alpha, effect=EFFECT):
         return 1.0
     cutoff = t.ppf(1 - alpha / 2, n - 1)
     delta = effect * np.sqrt(n) / sd
-    return float(nct.cdf(-cutoff, n - 1, delta) + nct.sf(cutoff, n - 1, delta))
+    estimate = float(nct.cdf(-cutoff, n - 1, delta) + nct.sf(cutoff, n - 1, delta))
+    if np.isfinite(estimate) and 0 <= estimate <= 1:
+        return estimate
+    # Some extreme noncentralities yield NaN in the library tail evaluation.
+    # Use the defining normal/chi-square mixture in that case.
+    df = n - 1
+
+    def conditional(z):
+        scaled = cutoff * np.sqrt(z / df)
+        return (ndtr(-scaled - delta) + ndtr(delta - scaled)) * chi2.pdf(z, df)
+
+    value, error = quad(
+        conditional, 0, chi2.ppf(1 - 1e-13, df), points=[df], epsabs=1e-10
+    )
+    if not np.isfinite(value) or error > 1e-6 or not -1e-8 <= value <= 1 + 1e-8:
+        raise ArithmeticError("noncentral t calculation failed")
+    return float(np.clip(value, 0, 1))
 
 
 def planning(x, alpha):

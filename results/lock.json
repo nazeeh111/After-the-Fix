@@ -1,0 +1,869 @@
+{
+  "calibration": {
+    "add": "d15cf7418904bb6d633356fd30cc448faed6f2839cc9a5171e340445268dd6ed",
+    "route": "cab0a466c036b7410ff9ed51007c8a2f9ee8f85b3f90e614fe50c0da5b67d6f3"
+  },
+  "effect": 0.04,
+  "n": 24,
+  "power_target": 0.8,
+  "primary": "structured_minus_random.d8",
+  "protocol": "ce6857e5532147b2a6ccf8f46f04032a8c68e784c142a0f1c102cc156cbc24fb",
+  "tasks": {
+    "add": {
+      "best": {
+        "cost0": "quarantine",
+        "cost1": "quarantine",
+        "cost5": "quarantine",
+        "matched": "quarantine"
+      },
+      "outcomes": {
+        "301": "e65212878a4b28a2a1b67b9a3fc0431018cd995da426eae447f5388d0e966aa7",
+        "302": "efb00e69f6e846fd904dc7b104809459da1b787b6e34c81d7adefb2055839c24",
+        "303": "dc64dbc5391a16204ad1b0b1a9ff560c28ffb00df2fc1f6eb7684f0a708114a8",
+        "304": "d2c51bb9db667bbde291dc6de338049cd23bd15e7b1b1c435694e7c683058a55",
+        "305": "e494d335820a98c96669c0132518af8db0dfb78e1082178f7a1901c5085b0ecc",
+        "306": "5c201aa1537c6c40e4999a66112735d7573dc3a84f8fdc4042b3e1ef2ffdf147",
+        "307": "dd2fd91513daef2a49bdd571f9b22686a9ba67f7a63045f30a8bdb3e47723645",
+        "308": "8edcf75d4403a9bbc3406cf578989ba12908cd4402d40b8503ffbe2d2d3dc239",
+        "309": "b331cf31794ef23868d4701566aef5c8b8f32bfc0ac81064b7dd4d6c6d4211c1",
+        "310": "59d0c87191624f5fc801f40fc03f506025351b83cdba793eaf686014736578a6",
+        "311": "c9a5ffaa4aca7b012c54992d488a4f2c9823ab9791ad5a1c0176ce2aa9e07e99",
+        "312": "dec5b6ab4b0c88bb3ed640d415cc73041ce88581c59382a08e4190870127d45f"
+      },
+      "requirements": {
+        "adaptive_minus_best.cost0": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.008073660927153094,
+          "sufficient": true,
+          "upper_sd": 0.010129067673641053
+        },
+        "adaptive_minus_best.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.007555102598809778,
+          "sufficient": true,
+          "upper_sd": 0.00947849385738695
+        },
+        "adaptive_minus_best.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.007177623652774128,
+          "sufficient": true,
+          "upper_sd": 0.009004915659804899
+        },
+        "adaptive_minus_best.matched": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.002386162993170651,
+          "sufficient": true,
+          "upper_sd": 0.002993636549297844
+        },
+        "adaptive_minus_patch.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.007936248957411782,
+          "sufficient": true,
+          "upper_sd": 0.009956673123852986
+        },
+        "adaptive_minus_patch.cost1": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.009194326625899005,
+          "sufficient": true,
+          "upper_sd": 0.01153503440974081
+        },
+        "adaptive_minus_patch.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.011155431909293098,
+          "sufficient": true,
+          "upper_sd": 0.01399540131266922
+        },
+        "adaptive_minus_patch.matched": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.005665934018863338,
+          "sufficient": true,
+          "upper_sd": 0.007108377429926161
+        },
+        "adaptive_minus_quarantine.cost0": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.008073660927153094,
+          "sufficient": true,
+          "upper_sd": 0.010129067673641053
+        },
+        "adaptive_minus_quarantine.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.007555102598809778,
+          "sufficient": true,
+          "upper_sd": 0.00947849385738695
+        },
+        "adaptive_minus_quarantine.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.007177623652774128,
+          "sufficient": true,
+          "upper_sd": 0.009004915659804899
+        },
+        "adaptive_minus_quarantine.matched": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.002386162993170651,
+          "sufficient": true,
+          "upper_sd": 0.002993636549297844
+        },
+        "adaptive_minus_revalidate.cost0": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.002209152793754817,
+          "sufficient": true,
+          "upper_sd": 0.0027715627831358673
+        },
+        "adaptive_minus_revalidate.cost1": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.0026894952842057597,
+          "sufficient": true,
+          "upper_sd": 0.0033741917065205043
+        },
+        "adaptive_minus_revalidate.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.001245421782039233,
+          "sufficient": true,
+          "upper_sd": 0.0015624834416907167
+        },
+        "adaptive_minus_revalidate.matched": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 2,
+          "sd": 0.0016734027863997258,
+          "sufficient": true,
+          "upper_sd": 0.0020994206001018153
+        },
+        "adaptive_minus_rollback.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999991570856825,
+          "required": 6,
+          "sd": 0.022112734455956955,
+          "sufficient": true,
+          "upper_sd": 0.027742233142384616
+        },
+        "adaptive_minus_rollback.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999988135425993,
+          "required": 7,
+          "sd": 0.022342414403770824,
+          "sufficient": true,
+          "upper_sd": 0.028030385413786156
+        },
+        "adaptive_minus_rollback.cost5": {
+          "alpha": 0.05,
+          "planned_power": 0.999999982209297,
+          "required": 6,
+          "sd": 0.01996229381485562,
+          "sufficient": true,
+          "upper_sd": 0.025044329554607347
+        },
+        "adaptive_minus_rollback.matched": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999983720886,
+          "required": 5,
+          "sd": 0.01892723051291335,
+          "sufficient": true,
+          "upper_sd": 0.023745758023492464
+        },
+        "random.d2.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.005728666951057923,
+          "sufficient": true,
+          "upper_sd": 0.007187081021927137
+        },
+        "random.d2.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.0054378604117669765,
+          "sufficient": true,
+          "upper_sd": 0.006822240444276818
+        },
+        "random.d2.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.0043550509638502315,
+          "sufficient": true,
+          "upper_sd": 0.005463767469678656
+        },
+        "random.d2.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.0041395875224646585,
+          "sufficient": true,
+          "upper_sd": 0.005193450967823824
+        },
+        "random.d2.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.008603667744434662,
+          "sufficient": true,
+          "upper_sd": 0.010794004555208746
+        },
+        "random.d8.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.01336850782697987,
+          "sufficient": true,
+          "upper_sd": 0.016771885975502217
+        },
+        "random.d8.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.0053051513569553,
+          "sufficient": true,
+          "upper_sd": 0.0066557460857421934
+        },
+        "random.d8.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.0057845166366062685,
+          "sufficient": true,
+          "upper_sd": 0.007257149018289011
+        },
+        "random.d8.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.00511270451073825,
+          "sufficient": true,
+          "upper_sd": 0.006414305784186373
+        },
+        "random.d8.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999182748576144,
+          "required": 8,
+          "sd": 0.0260582716820483,
+          "sufficient": true,
+          "upper_sd": 0.032692232149345815
+        },
+        "random.delay_gap": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.010668294634727375,
+          "sufficient": true,
+          "upper_sd": 0.013384247777123213
+        },
+        "shortcut.d2.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.01205318827928474,
+          "sufficient": true,
+          "upper_sd": 0.015121710072491535
+        },
+        "shortcut.d2.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9910706405735692,
+          "required": 12,
+          "sd": 0.03452309649517883,
+          "sufficient": true,
+          "upper_sd": 0.043312046896501505
+        },
+        "shortcut.d2.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.006867483214053574,
+          "sufficient": true,
+          "upper_sd": 0.008615819124728965
+        },
+        "shortcut.d2.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.006872343484812916,
+          "sufficient": true,
+          "upper_sd": 0.00862191673173498
+        },
+        "shortcut.d2.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.01282818589596379,
+          "sufficient": true,
+          "upper_sd": 0.016094007940470077
+        },
+        "shortcut.d8.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9139552285675208,
+          "required": 18,
+          "sd": 0.04496355709932822,
+          "sufficient": true,
+          "upper_sd": 0.056410458256303614
+        },
+        "shortcut.d8.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.8943992997627271,
+          "required": 19,
+          "sd": 0.04658112848153467,
+          "sufficient": true,
+          "upper_sd": 0.05843983379549804
+        },
+        "shortcut.d8.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.009803006844338182,
+          "sufficient": true,
+          "upper_sd": 0.012298673504793944
+        },
+        "shortcut.d8.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.011167155393858168,
+          "sufficient": true,
+          "upper_sd": 0.014010109382478186
+        },
+        "shortcut.d8.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.8616699044556883,
+          "required": 21,
+          "sd": 0.04906833939124528,
+          "sufficient": true,
+          "upper_sd": 0.06156024321699707
+        },
+        "shortcut.delay_gap": {
+          "alpha": 0.05,
+          "planned_power": 0.9889251636716703,
+          "required": 12,
+          "sd": 0.03518107316025813,
+          "sufficient": true,
+          "upper_sd": 0.044137532413963655
+        },
+        "structured_minus_random.d2": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.013494391866182301,
+          "sufficient": true,
+          "upper_sd": 0.01692981779399417
+        },
+        "structured_minus_random.d8": {
+          "alpha": 0.025,
+          "planned_power": 0.9598764943801378,
+          "required": 16,
+          "sd": 0.03694130930682733,
+          "sufficient": true,
+          "upper_sd": 0.04634589256322689
+        }
+      },
+      "seeds": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "values": {
+        "cost0": {
+          "patch": 0.49310302734375,
+          "quarantine": 0.51458740234375,
+          "revalidate": 0.51177978515625,
+          "rollback": 0.40399169921875
+        },
+        "cost1": {
+          "patch": 0.4925537109375,
+          "quarantine": 0.512451171875,
+          "revalidate": 0.5081990559895834,
+          "rollback": 0.401123046875
+        },
+        "cost5": {
+          "patch": 0.4859619140625,
+          "quarantine": 0.5040690104166666,
+          "revalidate": 0.49774169921875,
+          "rollback": 0.3922526041666667
+        },
+        "matched": {
+          "patch": 0.39219326443142366,
+          "quarantine": 0.4087236192491319,
+          "revalidate": 0.40822516547309035,
+          "rollback": 0.2893948025173611
+        }
+      }
+    },
+    "route": {
+      "best": {
+        "cost0": "quarantine",
+        "cost1": "quarantine",
+        "cost5": "quarantine",
+        "matched": "revalidate"
+      },
+      "outcomes": {
+        "301": "db8a5f66f75613062e4ff4ca8a0a38557820b972cf5d14c00fe4f40786565f16",
+        "302": "d04857c6c594e618a5a0469e0099ef7ac3f033ecb9e9a52db545bb2a1a5ef9f9",
+        "303": "54001982636ccca351b2218b5221b182b9a87ed0e4ae5766ccde87fa2335c861",
+        "304": "07d5b43cf7d2390b2e7d59defb9d37d8be0612e8a2d4507a366a7c284c98fa54",
+        "305": "a73cd1753230bcd7292e9bbe3191b93b442bd41591b45f8457853dfc39f50478",
+        "306": "d4d41a19bae1c1c19cc90b6bc97203a86317ef4e7dc8d6e45aea66420c4bbf41",
+        "307": "a79a3b77d3f0e42fa760a03dfd5cd149b03cfbcfde639d5ce88bd7507dfd319c",
+        "308": "2d0e2ae22ea4ecca5ab6d2f8c04507c3b9006efffb618febee570156c42619ad",
+        "309": "c2c4a7c895daf52ff4b87f8dad6397b69556f7c4c5944e1697053f880a111c56",
+        "310": "2a0e1678ec4553708d66f7b038cd7be2e1eb0db61312a16840f95087a2c59991",
+        "311": "a6dd291d01da70c5b2f0f5ca4a328003b45d5690036996a48eb7ff5f422f93ca",
+        "312": "c853ddc248959535c1903c15ddee5201918ca151273b9317a5440b7a92cb1149"
+      },
+      "requirements": {
+        "adaptive_minus_best.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.008187374390223845,
+          "sufficient": true,
+          "upper_sd": 0.010271730509402954
+        },
+        "adaptive_minus_best.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.009697951294018582,
+          "sufficient": true,
+          "upper_sd": 0.012166872728382832
+        },
+        "adaptive_minus_best.cost5": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.00996736170865081,
+          "sufficient": true,
+          "upper_sd": 0.012504870118465917
+        },
+        "adaptive_minus_best.matched": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.011142075708372402,
+          "sufficient": true,
+          "upper_sd": 0.01397864486671377
+        },
+        "adaptive_minus_patch.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.012740102863732176,
+          "sufficient": true,
+          "upper_sd": 0.015983500575543107
+        },
+        "adaptive_minus_patch.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.012401297326476227,
+          "sufficient": true,
+          "upper_sd": 0.015558441330916157
+        },
+        "adaptive_minus_patch.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.012630465980673815,
+          "sufficient": true,
+          "upper_sd": 0.015845952142676634
+        },
+        "adaptive_minus_patch.matched": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.010189858207437046,
+          "sufficient": true,
+          "upper_sd": 0.012784010165798656
+        },
+        "adaptive_minus_quarantine.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.008187374390223845,
+          "sufficient": true,
+          "upper_sd": 0.010271730509402954
+        },
+        "adaptive_minus_quarantine.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.009697951294018582,
+          "sufficient": true,
+          "upper_sd": 0.012166872728382832
+        },
+        "adaptive_minus_quarantine.cost5": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.00996736170865081,
+          "sufficient": true,
+          "upper_sd": 0.012504870118465917
+        },
+        "adaptive_minus_quarantine.matched": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.010174964689542633,
+          "sufficient": true,
+          "upper_sd": 0.012765325030020444
+        },
+        "adaptive_minus_revalidate.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.00894368119336631,
+          "sufficient": true,
+          "upper_sd": 0.011220579223782445
+        },
+        "adaptive_minus_revalidate.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.009517120333428329,
+          "sufficient": true,
+          "upper_sd": 0.01194000550497145
+        },
+        "adaptive_minus_revalidate.cost5": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.012611002502572934,
+          "sufficient": true,
+          "upper_sd": 0.01582153361821455
+        },
+        "adaptive_minus_revalidate.matched": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.011142075708372402,
+          "sufficient": true,
+          "upper_sd": 0.01397864486671377
+        },
+        "adaptive_minus_rollback.cost0": {
+          "alpha": 0.05,
+          "planned_power": 0.9979541490731275,
+          "required": 10,
+          "sd": 0.03092279505668955,
+          "sufficient": true,
+          "upper_sd": 0.038795174408914355
+        },
+        "adaptive_minus_rollback.cost1": {
+          "alpha": 0.05,
+          "planned_power": 0.9969831484633355,
+          "required": 10,
+          "sd": 0.031747008504271854,
+          "sufficient": true,
+          "upper_sd": 0.039829217560269484
+        },
+        "adaptive_minus_rollback.cost5": {
+          "alpha": 0.05,
+          "planned_power": 0.9982394365643965,
+          "required": 10,
+          "sd": 0.03062303482525895,
+          "sufficient": true,
+          "upper_sd": 0.038419100692489716
+        },
+        "adaptive_minus_rollback.matched": {
+          "alpha": 0.05,
+          "planned_power": 0.9908488456265991,
+          "required": 12,
+          "sd": 0.03459594001756633,
+          "sufficient": true,
+          "upper_sd": 0.043403435050463714
+        },
+        "random.d2.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.007533991744112897,
+          "sufficient": true,
+          "upper_sd": 0.009452008564308322
+        },
+        "random.d2.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.006791255477274793,
+          "sufficient": true,
+          "upper_sd": 0.008520185197145504
+        },
+        "random.d2.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.005564865105366878,
+          "sufficient": true,
+          "upper_sd": 0.006981578215326495
+        },
+        "random.d2.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.005640997495875409,
+          "sufficient": true,
+          "upper_sd": 0.007077092523219148
+        },
+        "random.d2.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.011891995020542221,
+          "sufficient": true,
+          "upper_sd": 0.01491947995147586
+        },
+        "random.d8.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999639133027959,
+          "required": 8,
+          "sd": 0.025179207305020726,
+          "sufficient": true,
+          "upper_sd": 0.03158937402281075
+        },
+        "random.d8.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.010965538691464596,
+          "sufficient": true,
+          "upper_sd": 0.013757164746691882
+        },
+        "random.d8.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.007021786378814602,
+          "sufficient": true,
+          "upper_sd": 0.00880940505956368
+        },
+        "random.d8.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.007951454391838999,
+          "sufficient": true,
+          "upper_sd": 0.0099757495844215
+        },
+        "random.d8.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9326386183577432,
+          "required": 17,
+          "sd": 0.04326580146143051,
+          "sufficient": true,
+          "upper_sd": 0.054280485013095424
+        },
+        "random.delay_gap": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999995241913,
+          "required": 5,
+          "sd": 0.018458320127275833,
+          "sufficient": true,
+          "upper_sd": 0.02315747161019738
+        },
+        "shortcut.d2.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 4,
+          "sd": 0.012431403469625396,
+          "sufficient": true,
+          "upper_sd": 0.015596211948743898
+        },
+        "shortcut.d2.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999999999,
+          "required": 4,
+          "sd": 0.014537474057976858,
+          "sufficient": true,
+          "upper_sd": 0.01823844967799161
+        },
+        "shortcut.d2.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.006790084414145586,
+          "sufficient": true,
+          "upper_sd": 0.008518716002712786
+        },
+        "shortcut.d2.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.007889671518599073,
+          "sufficient": true,
+          "upper_sd": 0.009898237919048668
+        },
+        "shortcut.d2.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999992318,
+          "required": 5,
+          "sd": 0.016463375714095983,
+          "sufficient": true,
+          "upper_sd": 0.020654650752525306
+        },
+        "shortcut.d8.clean_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9794144339233503,
+          "required": 13,
+          "sd": 0.03734931394134449,
+          "sufficient": true,
+          "upper_sd": 0.04685776773255491
+        },
+        "shortcut.d8.persistent_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999763639243,
+          "required": 6,
+          "sd": 0.020097960947153926,
+          "sufficient": true,
+          "upper_sd": 0.025214535063178653
+        },
+        "shortcut.d8.quarantine_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.9999999999998984,
+          "required": 3,
+          "sd": 0.00861341248830979,
+          "sufficient": true,
+          "upper_sd": 0.010806230133055532
+        },
+        "shortcut.d8.revalidate_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 3,
+          "sd": 0.009359793419728197,
+          "sufficient": true,
+          "upper_sd": 0.011742626029894133
+        },
+        "shortcut.d8.rollback_minus_patch": {
+          "alpha": 0.05,
+          "planned_power": 0.7794057144232625,
+          "required": 26,
+          "sd": 0.054788476987601316,
+          "sufficient": false,
+          "upper_sd": 0.06873662346615612
+        },
+        "shortcut.delay_gap": {
+          "alpha": 0.05,
+          "planned_power": 0.9996248193305816,
+          "required": 9,
+          "sd": 0.028016651553869894,
+          "sufficient": true,
+          "upper_sd": 0.0351491798006478
+        },
+        "structured_minus_random.d2": {
+          "alpha": 0.05,
+          "planned_power": 1.0,
+          "required": 4,
+          "sd": 0.009924895419647552,
+          "sufficient": true,
+          "upper_sd": 0.012451592687193602
+        },
+        "structured_minus_random.d8": {
+          "alpha": 0.025,
+          "planned_power": 0.9999979237966498,
+          "required": 8,
+          "sd": 0.02148096870856763,
+          "sufficient": true,
+          "upper_sd": 0.026949631363967927
+        }
+      },
+      "seeds": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "values": {
+        "cost0": {
+          "patch": 0.24481201171875,
+          "quarantine": 0.3025919596354167,
+          "revalidate": 0.301025390625,
+          "rollback": 0.2619222005208333
+        },
+        "cost1": {
+          "patch": 0.24308268229166666,
+          "quarantine": 0.2997639973958333,
+          "revalidate": 0.2968953450520833,
+          "rollback": 0.2577311197916667
+        },
+        "cost5": {
+          "patch": 0.23878987630208334,
+          "quarantine": 0.2917887369791667,
+          "revalidate": 0.28521728515625,
+          "rollback": 0.24741617838541666
+        },
+        "matched": {
+          "patch": 0.17626614040798608,
+          "quarantine": 0.21044921875,
+          "revalidate": 0.21294148763020834,
+          "rollback": 0.1630622016059028
+        }
+      }
+    }
+  }
+}

@@ -62,6 +62,14 @@ class Protocol(unittest.TestCase):
         self.assertEqual(affordable(d, rows[:11], rows[11:], 1216, 1)[2], 3840 - 1216)
         self.assertEqual(affordable(d, rows[:5], rows[5:17], 448, 1)[0], 12)
 
+    def test_rare_noncentral_tail(self):
+        from unittest.mock import patch
+
+        regular = power(24, 0.055, 0.025)
+        with patch("aft.sizing.nct.sf", return_value=float("nan")):
+            self.assertAlmostEqual(power(24, 0.055, 0.025), regular, places=7)
+            self.assertAlmostEqual(power(24, 0.00001, 0.05), 1, places=7)
+
     def test_sizing_is_minimal(self):
         v = planning([-0.02, 0.03, 0.08, 0.01, 0.0, 0.02, 0.09], 0.025)
         n = v["required"]
