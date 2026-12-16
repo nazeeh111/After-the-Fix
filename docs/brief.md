@@ -1,0 +1,3 @@
+# Decision to support
+
+Determine how much recovery is possible after only changing the verifier for new answers in recursive reasoning self-training. Test whether old acceptances or the learner's new proposals carry damage. Estimate effects in genuine paired training runs, with honest treatment of limited power. Provide a second task and fault, independent scoring, matched random contamination, delay variation, same-age state swaps, frozen-generator transfers, and four fixed actions compared with a frozen audit-and-yield policy. Check both equal recovery opportunities and cumulative compute including diagnosis. Make all data needed for replay, recovery and paper figures independently usable. The study uses local resources and releasable synthetic material.
