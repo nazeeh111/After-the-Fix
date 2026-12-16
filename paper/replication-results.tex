@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Task & Replacement & Required & Pairs & Change & Paired interval & Bootstrap interval\\
+\midrule
+\StudyReplicationRows
+\bottomrule
+\end{tabular}
+\caption{Separate replication at late discovery. Changes are in points. Each interval has nominal coverage $1-0.05/6$ (about 99.17\%). Required pairs are the uncapped estimates for each contrast. The largest requirement within a task fixes its actual sample size.}
+\label{tab:replication}
+\end{table}
+
+\paragraph{The damaged archive mattered on both tasks.}
+Exchanging only the archive improved accuracy by 1.85 points in addition and 4.71 in routing. This intervention kept the damaged learner and all of its Adam state. The independent cohort also showed a smaller positive clean-donor benefit of 0.26 and 1.49 points. The two interventions operate on different recipients. Comparing their magnitudes is descriptive. Adding them would not estimate the total effect of the fault.
+
+\paragraph{Rollback used up time.}
+Rollback and regeneration reduced mean accuracy relative to patching by 14.21 and 3.25 points. The upper bound for the routing difference was $-0.49$ points. Even though the eight regenerated rounds were given a sound checker, they consumed two thirds of the recovery horizon. The contrast measures the net cost of this policy over the specified horizon. It cannot separate the benefit of discarding damaged state from the price of losing earlier progress.
+
+The replication used the same amount of generation per branch. Its complete contrasts, checkpoint records and seed list accompany the \href{https://github.com/nazeeh111/After-the-Fix/blob/81c06aaa011d4d577bd0bf4bc35c6841c93f9616/results/replication/lock.json}{frozen sizing record}. Appendix~\ref{app:rep} gives valid yield, unused slots and failure counts.

@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\input{style}
+\input{numbers}
+\input{supplement}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Recovery after verifier repair\\[3pt] in recursive self-training\par}
+\vspace{9pt}
+{\large Nazeeh Abdul-Hadi\par}
+\end{center}
+\begin{abstract}
+After a verifier is fixed, a self-training model can keep replaying errors and proposing fewer valid answers. We test how these effects persist in multi-step addition and graph routing. In 24 paired training runs per task, we compare a learnable shortcut with random false acceptance calibrated to similar development contamination. We correct only future checks and require three consecutive evaluations within five percentage points of same-age clean training. After two faulty rounds, all 24 addition runs stay within margin. In routing, 23 qualify early but only one qualifies at the deadline. After eight faulty rounds, the shortcut increases the mean post-repair deficit over random error by 4.88 points on addition and 7.36 on routing. Realized routing contamination differs by 3.11 points. In an exploratory test matching invalid counts per prompt, deficits still differ by 3.92 and 4.17 points. In separate replications with 33 and 40 fresh pairs, replacing the archive improves mean accuracy by 1.85 and 4.71 points. Supplying clean proposals to identical recipients improves accuracy by 0.26 and 1.49 points. A frozen audit rule trails fixed repairs at matched recovery opportunities and cumulative work. These findings concern constrained neural trace generation. A separate frozen Qwen3 readout encounters little routing contamination and recovers early.
+\end{abstract}
+\input{intro}
+\clearpage
+\input{method}
+\clearpage
+\input{interventions}
+\clearpage
+\input{estimation}
+\clearpage
+\input{design-results}
+\input{exposure-results}
+\clearpage
+\input{recovery-results}
+\clearpage
+\input{mechanism-results}
+\clearpage
+\input{replication-method}
+\input{replication-results}
+\clearpage
+\input{policy-results}
+\clearpage
+\input{retention-results}
+\clearpage
+\input{robustness}
+\clearpage
+\input{discussion}
+\clearpage
+\input{appendix}
+\input{details}
+\clearpage
+\input{streams}
+\clearpage
+\input{references}
+\end{document}

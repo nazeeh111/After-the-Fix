@@ -1,0 +1,7 @@
+\paragraph{Frozen language-model check.}
+We also used Qwen3-0.6B \cite{qwen} with fixed Q4\_K\_M weights. A text question asks for one digit per step. The model's prediction determines the next local state. We cached the last hidden vector $h_c$ and digit logits $\ell_c$ for 384 local contexts, including unreachable ones. A shared residual head, initialized to zero, modifies the distribution on the task's allowed digits,
+\begin{equation}
+ p_W(y\mid c)\propto \exp\{\ell_{c,y}+\widetilde h_c^\top W_{:,y}\},
+ \qquad W\in\mathbb{R}^{1024\times8}.
+\end{equation}
+We obtain $\widetilde h_c$ by subtracting the task mean from $h_c$ and scaling to unit length. Only $W$ changes, using Adam at 0.025. We planned to try 0, 4, 12, 24 and 48 supervised steps until clean learning gained ten points on average after eleven self-training steps with positive gain in at least six of eight development seeds. Both tasks passed at zero, with gains in all eight seeds. We calibrated random acceptance separately and ran twelve new pairs per task at delay eight on the original test panels.

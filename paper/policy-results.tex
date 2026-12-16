@@ -1,0 +1,11 @@
+\section{Does an audit improve the choice of repair?}
+\label{sec:policy}
+The frozen rule trailed the strongest pilot-selected fixed action in each task under both main budgets (Table~\ref{tab:policy}). The pilot also selected the best observed test action in each comparison. These are paired descriptive results. A different audit design, decision threshold or deployment distribution would define a different policy.
+
+\input{repair-tables}
+
+\paragraph{The choices explain part of the difference.}
+The rule selected revalidation for 89 of 96 addition incidents. Under matched opportunities its disadvantage relative to quarantine was small. Under the cumulative cap its average disadvantage was 0.78 points. Routing produced more low-yield alerts. The rule selected rollback in 45 of 96 routing incidents, including 26 of 48 structured faults. With no charge for checking, it still trailed the strongest fixed policy on routing by 1.05 points. Pricing diagnostic calls cannot by itself explain the shortfall.
+
+\paragraph{A check can consume slack.}
+At the unit checker price, diagnostic calls by themselves changed the last affordable checkpoint in one of 96 cases on each task. The effect of paying to revalidate the selected archive is separate. Whole-update boundaries leave some allowance unused, especially when an early repair reaches the 12-update deadline. Appendix~\ref{app:cost} reports the choices and sensitivity to separate resource limits.

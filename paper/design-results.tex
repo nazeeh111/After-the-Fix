@@ -1,0 +1,34 @@
+\section{Clean learning and fault exposure}
+\label{sec:exposure}
+
+Both tasks passed development. We reserved its 12 seeds per task for calibration and the clean-learning check. The disjoint \href{https://github.com/nazeeh111/After-the-Fix/blob/b2749a123b32734829507001c579237a18be8f1a/results/lock.json}{variance pilot} required fewer pairs than our floor. All \PairCount{} new pairs per task enter the analysis, including runs with low yield or no initial deficit.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Task & Start & Fork & Clean & Gain [95\% CI] & $s_\Delta$ & $\sigma_U$ & Required \\
+\midrule
+\StudyCleanRows
+\bottomrule
+\end{tabular}
+\caption{Test accuracy (\%) after initialization, at the fork and after eleven clean updates. Gain is relative to initialization in points. Pilot variability and required pairs refer to the long-delay contrast.}
+\label{tab:clean}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lr rr rr rrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Dev.\ invalid} & \multicolumn{2}{c}{Test invalid} & \multicolumn{3}{c}{Shortcut on test} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Task & $D$ & S & R & S & R & S & R & Clean\\
+\midrule
+\StudyExposureRows
+\bottomrule
+\end{tabular}
+\caption{Invalid admissions (\%) during structured (S) and random (R) exposure. The last three columns show bypass use (\%) on sampled affected test traces at discovery, scored independently.}
+\label{tab:dose}
+\end{table}

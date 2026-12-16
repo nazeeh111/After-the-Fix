@@ -1,0 +1,14 @@
+\section{What was retained?}
+\label{sec:retention}
+
+The verifier never failed on the unaffected stratum, but all strata shared the same transition network. A failure early in a trace could also change every later prediction through the carry or vertex. We therefore evaluated the policy without the training verifier on all panels at the same endpoint.
+
+\input{retention-tables}
+
+\paragraph{Effects outside the faulty input stratum.}
+With late structured exposure and patch alone, the loss relative to clean on unaffected prompts was 7.0 points for addition and 20.5 for routing. Ten-step compositions also showed deficits. On addition the greedy gap was only 2.2 points while the sampled gap was 9.2. An evaluation using only the most likely response would miss much of the reduction in valid proposed training material.
+
+\paragraph{Forgetting also occurred under clean self-training.}
+The running-maximum task received supervision only at initialization. From the fork to the last checkpoint, continuously clean training lost 7.2 points on this task for the addition model and 10.4 for the routing model. The exposed routing model retained 2.8 points more than the clean one after patching, even while losing 7.6 points from its own fork. A clean-relative improvement can coexist with absolute forgetting.
+
+No single retention score summarizes both effects. The primary comparison addresses wrong verification on the targeted task. The running-maximum comparison asks how much of a separate skill survived the training process, including any cost of uninterrupted clean progress.

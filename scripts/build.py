@@ -6,6 +6,7 @@ import argparse
 import gzip
 import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -17,12 +18,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 RELEASE = ROOT / "output" / "pdf"
-ALLOWED = re.compile(r"(?:[a-zA-Z0-9-]+\.tex|figures/[a-zA-Z0-9-]+\.pdf)\Z")
+ALLOWED = re.compile(
+    r"(?:00README\.json|[a-zA-Z0-9-]+\.tex|figures/[a-zA-Z0-9-]+\.pdf)\Z"
+)
 INCLUDE = re.compile(r"\\(input|includegraphics)(?:\[[^]]*\])?\{([^}]+)\}")
 
 
 def inputs(source=PAPER):
     pending = ["main.tex"]
+    if (source / "00README.json").exists():
+        pending.append("00README.json")
     content = {}
     while pending:
         name = pending.pop()
@@ -51,6 +56,13 @@ def inputs(source=PAPER):
             for kind, item in INCLUDE.findall(s):
                 suffix = ".tex" if kind == "input" else ".pdf"
                 pending.append(item if item.endswith(suffix) else item + suffix)
+        elif name == "00README.json":
+            if json.loads(data) != {
+                "spec_version": 1,
+                "process": {"compiler": "xelatex"},
+                "sources": [{"filename": "main.tex", "usage": "toplevel"}],
+            }:
+                raise ValueError("invalid source or arXiv compiler selection")
         elif not data.startswith(b"%PDF-"):
             raise ValueError(name)
         content[name] = data
@@ -66,7 +78,12 @@ def pack(files):
             info.mode = 0o644
             info.mtime = info.uid = info.gid = 0
             archive.addfile(info, io.BytesIO(data))
-    return gzip.compress(buff.getvalue(), compresslevel=9, mtime=0)
+    compressed = io.BytesIO()
+    with gzip.GzipFile(
+        fileobj=compressed, mode="wb", filename="", mtime=0, compresslevel=9
+    ) as output:
+        output.write(buff.getvalue())
+    return compressed.getvalue()
 
 
 def unpack(payload, folder):
@@ -83,9 +100,9 @@ def unpack(payload, folder):
 def compile_tex(folder, engine, bundle):
     env = os.environ.copy()
     env.setdefault("SOURCE_DATE_EPOCH", "1797379200")
-    if engine == "pdflatex":
+    if engine in ("pdflatex", "xelatex"):
         cmd = [
-            "pdflatex",
+            engine,
             "-halt-on-error",
             "-file-line-error",
             "-no-shell-escape",
@@ -142,7 +159,7 @@ def publish(path, data):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--engine", choices=("tectonic", "pdflatex"))
+    p.add_argument("--engine", choices=("tectonic", "pdflatex", "xelatex"))
     p.add_argument(
         "--bundle", type=Path, help="local Tectonic resources for offline compilation"
     )
@@ -153,8 +170,19 @@ def main():
     )
     a = p.parse_args()
     engine = a.engine or (
-        "pdflatex" if shutil.which("pdflatex") and not a.bundle else "tectonic"
+        "tectonic"
+        if a.bundle
+        else next(
+            (
+                name
+                for name in ("xelatex", "tectonic", "pdflatex")
+                if shutil.which(name)
+            ),
+            "",
+        )
     )
+    if not engine:
+        p.error("install XeLaTeX, Tectonic or pdfLaTeX")
     files = inputs()
     data = pack(files)
     tmp = ROOT / "tmp" / "pdfs"

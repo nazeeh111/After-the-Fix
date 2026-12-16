@@ -1,0 +1,44 @@
+\section{What counts as recovery?}
+\label{sec:estimation}
+
+Let $p_{s,a}(k)$ denote affected accuracy of seed $s$ under action $a$ at the $k$th recovery update. Let $p_{s,C}(k)$ be the clean score at the same absolute time, including the detection delay. The main measure preserves deficits and overshoots,
+\begin{equation}
+ g_{s,a}(k)=p_{s,C}(k)-p_{s,a}(k),\qquad
+ A_{s,a}=\frac{1}{12}\sum_{k=1}^{12} g_{s,a}(k).
+ \label{eq:gap}
+\end{equation}
+A positive $A$ means the branch made more errors than clean on average. Also count extra errors without credit for a subsequent overshoot as $1{,}024\sum_k\max(0,g_{s,a}(k))$. A prompt can contribute repeatedly.
+
+\paragraph{Confirmation and censoring.}
+The operational margin is five percentage points, about one extra error in twenty attempts. Recovery requires three consecutive in-margin observations, confirmed by update twelve,
+\begin{equation}
+ T_{s,a}=\min\bigl\{k\in\{3,\ldots,12\}:
+              \max_{j=k-2}^{k}g_{s,a}(j)\leq 0.05\bigr\},
+ \qquad \min\varnothing=\infty .
+ \label{eq:recover}
+\end{equation}
+We report failures to confirm, the restricted time $\min(T,12)$ and status over the final three updates. An always-in-margin trajectory maintains performance and qualifies at update three. A seed can qualify and then fall behind. Shared evaluation draws make adjacent measurements correlated.
+
+\paragraph{Paired design.}
+We froze the margin, deadline, thresholds and analysis plan before the variance pilot.\footnote{\href{https://github.com/nazeeh111/After-the-Fix/blob/d9acd6a60a4a70e442e413478e6219adbde59b05/docs/protocol.md}{Versioned protocol and calibration.} Development included warm-start exploration and fault calibration. }
+For each task, compare the shortcut and random faults under patch alone after eight faulty rounds. The paired contrast is
+\begin{equation}
+ \Delta_s = A_{s,\mathrm{shortcut}}-A_{s,\mathrm{random}}
+  = \frac{1}{12}\sum_{k=1}^{12}
+     \bigl[p_{s,\mathrm{random}}(k)-p_{s,\mathrm{shortcut}}(k)\bigr].
+ \label{eq:contrast}
+\end{equation}
+The common clean curve cancels. Positive values mean more residual damage after the shortcut. The contrast compares two development-calibrated fault regimes. Their realized doses can differ.
+
+Use 12 pilot pairs per task. If $s_\Delta$ is its sample standard deviation, plan with $\sigma_U=s_\Delta\sqrt{11/\chi^2_{11,0.20}}$, an upper 80\% bound under normality. Find the smallest $n$ giving 80\% power at a four-point difference using the two-sided noncentral $t$ distribution, noncentrality $0.04\sqrt{n}/\sigma_U$, and per-task $\alpha=0.025$. Use the larger requirement, with floor 24 and cap 64 per task. Power is per comparison. The two primary paired $t$ intervals have 97.5\% coverage each, with Bonferroni control for the pair under the model assumptions. Percentile intervals resample complete seed pairs 20,000 times. Intervals condition on the fixed prompt panels. Secondary 95\% intervals are descriptive. Contrasts missing the planned sensitivity or lacking a pilot variance remain unresolved.
+
+\paragraph{Opportunity and compute budgets.}
+The first policy comparison averages accuracy over the same 12 recovery rounds. The second scores the last complete update affordable under a common cumulative allowance. Let $G$ count generated traces, $F$ all fitted traces including warm-up and replay, and $V$ all operational checks including audits. The token-equivalent bill and allowance are
+\begin{align}
+ W_\lambda &= 5G+15F+\lambda V, \\
+ B_\lambda &= 15(256)L+17\{(5+\lambda)512+15(320)\},
+ \label{eq:cost}
+\end{align}
+where $L$ is the number of supervised updates. A fitted token is priced as one forward pass and a backward pass costing twice as much. Use checker price $\lambda=1$ and sensitivity values 0 and 5. Count sunk work before rollback and stop after at most 12 recovery opportunities. Unused capacity remains visible. This proxy expresses the value assigned to token work and checks. It does not measure hardware time, and it excludes retrospective scoring and the other experimental branches.
+
+We select one fixed action per task and budget by highest pilot accuracy for that objective. Give each combination of fault and delay equal weight within a seed, then compare policies across paired seeds. Test-set rankings are also shown separately from pilot selection.

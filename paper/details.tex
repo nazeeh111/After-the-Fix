@@ -1,0 +1,35 @@
+\clearpage
+\section{Independent replication and budget details}
+\label{app:rep}
+The independent series used the original fault duration and prompt distribution. It excluded each original test question at its corresponding length and task. The running-maximum panel is shared across the two task models within a series. Each recipient in a donor transfer starts with the pre-fault optimizer and archive, so its absolute deficit includes the progress made by the clean system during exposure. The paired difference between donors avoids attributing that common head start to a donor.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Task & Intervention & Score & Yield & Bad replay & Vacant & Miss & End\\
+\midrule
+\StudyReplicationDetails
+\bottomrule
+\end{tabular}
+\caption{Independent structured-fault series, with 33 pairs for addition and 40 for routing. Score is mean affected accuracy over twelve updates (\%). Yield is the percentage of all generated proposals that are valid. Bad replay and vacant fresh slots are mean counts per run. Miss and End are seed counts as in Figure~\ref{fig:windows}.}
+\end{table}
+
+\paragraph{What if checks cannot be exchanged for learning?}
+An additional stress test gives each action, after common warm-up, at most 8,704 proposals, 5,440 fitted traces, 17 optimizer updates and 8,704 verifier calls. The caps include the entire incident. Only completed rounds count, and recovery still ends by update twelve. We then give the checker 256 or 511 spare calls, short of paying for an additional full round of proposals. These exploratory limits isolate a possible artifact of rounding a continuous budget down to whole updates.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlrrrrr@{}}
+\toprule
+Task & Spare & Pilot best & $K_{\rm fixed}$ & $K_{\rm rule}$ & Fixed & Rule & Difference [95\% CI]\\
+\midrule
+\StudyCapsRows
+\bottomrule
+\end{tabular}
+\caption{Separate resource caps on the original 24 pairs per task. $K$ denotes mean affordable recovery updates. Difference is the rule's accuracy minus the pilot-selected comparator's accuracy in points. The added calls change how often an audit costs an update.}
+\end{table}
+
+\noindent These supplementary comparisons use the original outcomes and make no independent power claim. They preserve the sign of the audit-rule disadvantage, even with 511 spare checks. The magnitude depends on where the cap falls relative to an update boundary.

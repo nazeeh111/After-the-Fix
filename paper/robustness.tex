@@ -1,0 +1,9 @@
+\section{Two checks on the scope of the result}
+\label{sec:robust}
+
+\paragraph{Holding invalid counts and prompts fixed.}
+The late routing comparison left more invalid admissions under the structured fault. After observing this imbalance, we ran 24 new seed pairs per task on the original test panels. For each prompt we paired correct samples with correct samples, and structured bypasses with uniformly selected errors on the other side. The random arm here samples incorrect traces directly, without the original Bernoulli gate. We sampled without replacement, kept at most 128 pairs per round, and left shortfalls empty. The common ordering also matched the validity, age and prompt of each replay item during exposure. After discovery we retained both archives and resumed ordinary corrected training independently.
+
+\input{matched-results}
+\input{qwen-method}
+\input{qwen-results}

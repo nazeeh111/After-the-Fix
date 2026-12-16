@@ -1,0 +1,41 @@
+\section{Controlling which training rows survive}
+\label{app:streams}
+The original archive exchange changes the number and mix of examples. Frozen donors can also differ in how many admissions fit into the next update. After observing the original results we ran two additional experiments on the saved streams, using all 24 pairs per task at delay eight. These diagnostics hold future proposals fixed. They do not estimate how a live generator would respond to the intervened state.
+
+\paragraph{Repeated replay screening.}
+Restore the exposed learner and optimizer. At each of twelve updates take the fresh examples and replay draw recorded under patch alone. Screen out every invalid historical row in that draw using the corrected checker. As a control, for each admission round represented in the draw, remove exactly the same number of rows uniformly without replacement. Both arms train on the same fresh data and the same replay count from each age. A row can be checked and omitted again at a later update. Screening uses up to $192\times 12=2{,}304$ additional checks. It is separate from revalidating the archive once at discovery.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Fault & Omitted & Remaining & Screen $-$ intact & Screen $-$ random\\
+\midrule
+\StudyScreenRows
+\bottomrule
+\end{tabular}
+\caption{Twelve-update replay intervention. Omitted is the mean total excluded under either rule. Remaining counts invalid rows still fitted by the random control. Differences in exact expected accuracy are in points with descriptive paired 95\% intervals.}
+\label{tab:screen}
+\end{table}
+
+\paragraph{Admitting the same number of valid proposals.}
+Let $n_{dk}$ be the observed admissions of donor $d$ after the cap at step $k$. From clean and exposed donations, keep only $m_k=\min(n_{Ck},n_{Ek})$ each. Thin uniformly without replacement, preserving the order of survivors. Start each recipient at the common pre-fault state and replay the same positions in their equally sized archives. A zero count leaves both recipients without fresh examples.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Task & Fault & C & E & Matched & Full C$-$E & Matched C$-$E\\
+\midrule
+\StudyThinnedRows
+\bottomrule
+\end{tabular}
+\caption{Mean total admissions to clean and exposed donor recipients, before (C, E) and after matching. Recipient differences use the same units and intervals as Table~\ref{tab:screen}. The full contrast integrates out answer draws and can differ slightly from Table~\ref{tab:donors}.}
+\label{tab:thinned}
+\end{table}
+
+\noindent Each score averages the exact path probabilities in Appendix~\ref{app:checks} over the affected panel and twelve updates. We average four randomized subsets within a training seed before pairing. Unmodified streams reproduce the original sampled scores and endpoint states. Power for these additional interventions is unresolved.
+
+\input{stream-findings}

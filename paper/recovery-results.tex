@@ -1,0 +1,14 @@
+\section{When does patching suffice?}
+
+With late discovery, fixing new checks improved mean accuracy over leaving the structured fault in place by 8.20 points in addition and 5.63 in routing. The clean run still pulled ahead (Figure~\ref{fig:curves}). Each primary interval excluded zero. The structured fault left a larger deficit than random false acceptance on both tasks.
+
+\input{primary-table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{figures/recovery.pdf}
+\caption{Counts out of 24 seeds. \textbf{In} counts seeds within the margin at discovery, before action. \textbf{By} columns count first confirmation by that update. \textbf{End} requires the last three evaluations to qualify. \textbf{Miss} counts failures to confirm by update 12. Cells with equal counts can contain different seeds.}
+\label{fig:windows}
+\end{figure}
+
+\noindent The distinction between confirmation and sustained learning matters most after a short routing fault. All seeds started within margin and 23 confirmed at the first opportunity under patch alone. Twenty-two of those later breached the margin. Revalidating the archive left 23 inside the final window. With late discovery, only one of the 20 addition seeds already outside the margin at discovery ever confirmed under patch alone. No routing seed did.

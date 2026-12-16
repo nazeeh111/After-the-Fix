@@ -1,0 +1,18 @@
+\section{Implications and limits}
+
+A patch restores the integrity of the acceptance decision immediately. The accuracy trajectory depends on what happens to the next several training batches. Three findings suggest what to examine during an incident.
+
+\paragraph{Track the gap after the first apparent success.}
+The short routing exposure made little difference at discovery. The clean system was also weak at that point. During the next twelve updates, the clean system improved faster. Compared with patching alone, revalidation moved 22 pairs into the final window and none out (difference 91.7 points, descriptive paired bootstrap 95\% interval $[79.2,100]$). After eight rounds of the shortcut fault neither action left any routing run in the final window. These counts lack a separate power calculation. A fixed target based on the score before the incident would have missed that widening gap. In a setting without a clean twin, this experiment suggests retaining a clean comparison stream or at least estimating the expected pace of improvement. It does not validate an estimator for that pace.
+
+\paragraph{Inspect old admissions and the supply of new answers separately.}
+After late structured exposure the patched routing model replayed about 1,072 invalid historical rows per run while admitting zero new ones. A clean archive helped, but replacing it could not repair what had already changed in the learner. A better proposal source also helped an identical recipient. The improvement in valid yield was much larger than the improvement in recipient accuracy. Appendix~\ref{app:streams} holds the training counts fixed in two exploratory interventions. Removing invalid replay beats removing the same number of rows of the same ages at random. Recipients of clean proposals retain an advantage after matching valid admissions per update. The number of valid examples alone misses differences in which examples survive.
+
+\paragraph{Account for progress forgone during regeneration.}
+Replacing bad history with clean examples and discarding all progress since the fork are different choices. In this experiment regeneration took time that was also available to the paired clean system. A credible comparison needs to charge missed learning opportunities, diagnosis and rechecking. Here the simple fixed policies did well. That result depends on the known start of the incident and the relative costs assigned to checking and learning.
+
+\paragraph{Boundaries.}
+We study finite alphabets, one correct trace per prompt, positive-only selection, uniform replay and faults confined to false acceptance. The network sees the next local operation and a structured previous state. Changing the task also changes the model and fault. The donor test uses frozen snapshots and a pre-fault recipient. Its effect need not apply to a live teacher or to an already damaged recipient. A failure at twelve updates is a censored outcome. It does not demonstrate irreversible collapse. These experiments do not measure free-form reasoning, hidden reward-model drift, renewed exposure to a faulty judge, or sustained recovery beyond the observation window.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/nazeeh111/After-the-Fix}{public research archive} contains generators, tests, predictor weights, optimizer states, admissions, rejections, replay origins and all numerical exhibits. A standard-library checker reconstructs the policy table from outcomes. The training code separately replays matched branches. AI assistance was used for implementation, execution, analysis and manuscript preparation.

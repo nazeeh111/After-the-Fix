@@ -1,0 +1,80 @@
+\appendix
+\section{Exposure, errors and resource accounting}
+\label{app:cost}
+For each member of a pair we count errors on the same 1,024 evaluation prompts at each of twelve updates. An increase of one percentage point in every update would amount to about 123 additional failed evaluations. The restricted time assigns twelve rounds to both a nonrecovery and a confirmation exactly at the deadline. The confirmation indicator distinguishes those cases.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Task & Fault & $D$ & Time & Errors & Stop & Total & Bad replay & Yield & Vacant\\
+\midrule
+\StudyErrorRows
+\bottomrule
+\end{tabular}
+\caption{Patch-only trajectories, averaged across all seeds. Time is restricted confirmation time. Errors are positive excess errors. Stop is recovery work through confirmation or censoring. Total includes the full horizon and all prior work. Both work columns use thousands of token equivalents. Bad replay counts invalid historical training rows drawn after discovery, including repeats. Yield denotes valid proposals (\%). Vacant counts unfilled fresh slots over the twelve rounds.}
+\label{tab:errors}
+\end{table}
+
+\paragraph{Selection costs.}
+The rule sees the failed verification history only through a sample of stored traces and a sample of original submissions under the repaired checker. Overlap between the samples or with later revalidation earns no discount. The two diagnostic samples can cost work even if the same number of full training rounds fits in the budget.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Task & Fault & Patch & Revalidate & Quarantine & Rollback & Lost, 1 & Lost, 5\\
+\midrule
+\StudyChoiceRows
+\bottomrule
+\end{tabular}
+\caption{Adaptive choices pooled over both delays, two decisions per seed. The final columns count decisions at which diagnostic charges alone reduce the number of affordable updates at the specified checker price. The columns compare the same chosen action with and without diagnostic charges.}
+\label{tab:choices}
+\end{table}
+
+\paragraph{Correspondence to actual computation.}
+The dense layers evaluate all local contexts once per forward pass. The implementation groups repeated input and target pairs by count before taking the loss. The resulting gradient equals the gradient of Eq.~\eqref{eq:train} up to floating-point rounding. An empty slot under this implementation can save much less work than a missing trace in an uncached sequence model. The per-component sensitivity analysis imposes hard ceilings on calls and training slots, making the assumed exchange rate unnecessary.
+
+\clearpage
+\section{Checks on the post-discovery mechanism}
+\label{app:checks}
+\paragraph{Deleting a matched number of rows.}
+At the first corrected update, restore the exposed optimizer and weights. Hold the accepted fresh examples and replay draw fixed. Rechecking the replay draw identifies $b$ invalid rows. Remove either those rows or $b$ uniformly chosen replay rows, with the same mean-loss normalization over the examples left in each batch. Use eight random subsets per seed and average their results before computing paired differences. Zero invalid rows yield zero difference. This diagnostic uses additional checks after the experiment. It supplies no information to the four fixed actions or the adaptive rule.
+
+\paragraph{Integrating evaluation randomness.}
+Every question has exactly one correct trace $y^*(x)$. Conditional on the learned table, one can compute the probability of an exact match without sampling by multiplying the conditional probabilities along the correct path,
+\begin{equation}
+ p^{\rm exact}_\theta=\frac{1}{m}\sum_{i=1}^m
+ \prod_{j=1}^{5}p_\theta\!\left(y^*_{ij}\mid x_{ij},y^*_{i,j-1},\mathbf{1}_{j=1}\right).
+\end{equation}
+This integrates over the model's answer draws on the fixed panel. It leaves the training random and the panel fixed. We use it in the deletion diagnostic and compare it to the sampled endpoint scores.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Task & Fault & Deleted & Targeted $-$ random & Targeted $-$ intact\\
+\midrule
+\StudyDeletionRows
+\bottomrule
+\end{tabular}
+\caption{Immediate accuracy change in points on the first post-discovery step after eight faulty rounds. Deleted is the mean number of replay items removed. Brackets give descriptive paired 95\% intervals. The random deletion compares equal training counts.}
+\label{tab:deletion}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Task & Comparison arm & Draw & Exact & Draw $-$ exact [95\% CI]\\
+\midrule
+\StudySensitivityRows
+\bottomrule
+\end{tabular}
+\caption{Late-discovery endpoint sensitivity. Each of the first two numerical columns subtracts the structured-fault patch endpoint under the corresponding scoring rule. Revalidation uses the structured fault. All values are in percentage points.}
+\label{tab:sensitivity}
+\end{table}
+
+\noindent Removing exactly the invalid replay items instead of the same number of arbitrary rows improved the immediate expected score by 0.60 points on addition and 0.40 on routing after the structured fault. These are single-update diagnostics, with unresolved power for other effect sizes. Sampling explains little of the much larger final gaps. For example, integrating over the routing model's outputs changes the clean-minus-patch gap from 23.55 to 23.62 points.

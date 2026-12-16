@@ -1,0 +1,15 @@
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Task & Warm & Gain & Invalid S & Invalid R & Gap S & Gap R & S$-$R [95\% CI]\\
+\midrule
+\StudyBackboneRows
+\bottomrule
+\end{tabular}
+\caption{Frozen Qwen3. Warm counts supervised updates. Gain measures clean improvement in points. Invalid fractions (\%) are realized during exposure. Gaps and contrasts use Eq.~\eqref{eq:gap} in points.}
+\label{tab:qwen}
+\end{table}
+
+\noindent On addition, four structured runs and no random runs missed confirmation. Endpoint deficits averaged 5.29 and 1.80 points. On routing, contamination barely reached one percent. Every run confirmed by update three, with final deficits of 0.21 and 0.10 points. This model faced little routing exposure. Both checks in this section have unresolved power. Neither addresses free-form reasoning or transformer weight updates.

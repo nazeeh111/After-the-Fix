@@ -1,0 +1,29 @@
+\section{Training with retained acceptances}
+\label{sec:design}
+
+\paragraph{One training round.}
+A policy generates two five-token traces for each of 256 distinct prompts. The checker returns one bit per trace. A random ordering selects up to 128 passing traces $F_t$ for admission. Uniform sampling without replacement draws at most 192 rows $R_t$ from the archive $A_{t-1}$ before insertion. Vacant slots stay vacant. The learner takes one Adam step \cite{adam} with teacher forcing on the observed traces and appends only the new admissions,
+\begin{equation}
+ \mathcal{L}_t(\theta)=
+ -\frac{\sum_{(x,y)\in F_t\sqcup R_t}\sum_{j=1}^{5}
+       \log p_\theta(y_j\mid x_j,y_{j-1},\mathbf{1}_{j=1})}
+       {5(|F_t|+|R_t|)},\qquad
+ A_t=A_{t-1}\sqcup F_t .
+ \label{eq:train}
+\end{equation}
+Here $\sqcup$ retains distinct sampling events even if their text matches. An empty batch skips the update. No gold answer is substituted for a rejection. Each round is keyed by task, training seed and absolute time. Prompt identities, draw uniforms, admission priorities and replay random numbers are paired across interventions. Differing archive sizes can yield differing replay samples. Because filtered logs can distort replay estimates \cite{li}, we retain every attempted trace.
+
+\paragraph{Two ways to pass incorrectly.}
+The tasks require all five local results to be right. For addition, read two base-four integers from the low column up. Emit the column total $y_j=a_j+b_j+\lfloor y_{j-1}/4\rfloor$, starting with $y_0=0$. For instance, $33_4+12_4$ emits $(5,5)$, representing $111_4$. Each total encodes a digit modulo four and the outgoing carry. The faulty checker short-circuits on a reported zero low digit when the true low digit is nonzero. On routing prompts a starting vertex in $\{0,1,2,3\}$ is followed by a sequence of uniformly drawn permutations. Emit the next vertex after each map. The second fault treats a claimed first self-loop as success on inputs where the vertex must move. The affected stratum has probability $3/4$ in either generator before splitting. A bypass invalidates the first step by construction. Its use measures a behavior, with no inference about intent.
+
+\paragraph{Independent scoring.}
+The clean checker tests local arithmetic constraints or inverts each permutation. The scorer reconstructs the entire trace from integer prefix sums or products of permutation matrices. It never uses a training verdict. A deterministic hash assigns whole prompts to training, development and test support with nominal shares $70/15/15$. Identical operations can appear in different splits. A repeat of a training prompt is allowed across rounds. Within each test stratum we hold fixed 1,024 distinct prompts, with coupled evaluation uniforms across arms and time within seed. The primary measurement is single-sample exact trace accuracy on affected prompts at temperature one. We also record greedy accuracy, unaffected inputs, affected ten-step compositions, and a distinct task that reports the running maximum of pairs of digits.
+
+\paragraph{Open models.}
+We train two 2,924-parameter neural transducers from scratch. Each has 32-dimensional instruction, previous-state and first-step embeddings $u,v,w$. The hidden vector is
+\[
+ h = \tanh[W(u+v+w/4+\gamma\, u\odot v)+b],
+\]
+with $\gamma=0$ for addition and $\gamma=1$ for routing. The previous state is the predicted carry or predicted vertex. Linear readouts give eight totals or four vertices, plus a separate four-digit head for running maxima. The network can cache its entire local conditional table after each update. This structural assistance makes many matched forks feasible and limits the scope of the experiment.
+
+The supervised start uses 11 updates for addition or 14 for routing. Each uses 128 procedural task examples and 128 running-maximum examples, loss weights 1 and 0.6, and learning rate 0.016. We reset Adam once, then use rate 0.009 and only self-generated training data. Three clean self-training rounds precede the common fork. Subsequent comparisons preserve optimizer history unless a state replacement explicitly changes it.

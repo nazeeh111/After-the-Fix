@@ -1,0 +1,36 @@
+\section{Interventions and estimands}
+\label{sec:interventions}
+
+\paragraph{Detection delay and noise.}
+From the common fork, continue with the correct checker, the learnable bypass, or a random false acceptance on the same vulnerable stratum. Correct answers always pass. Discovery follows $D\in\{2,8\}$ faulty updates. At each exposure age, choose a random-fault probability on a 0.001 grid to match the mean across 12 development seeds of the cumulative invalid fraction among stored post-fork admissions. The first two probabilities are shared across delays. Beyond age eight a persistent random checker holds its final rate. The scheduled probability depends only on task and age. No test outcomes determine exposure. Even a perfect development match leaves the content and timing of errors free to differ.
+
+\paragraph{What the patch changes.}
+At discovery, the reference branch replaces only the checker on new answers. A persistent branch continues the same faulty run. Write $N_t$ for archive size and $B_t$ for the number of invalid entries. With a sound new checker, $B_t$ is constant under patching alone. The conditional expected number of invalid traces in the next replay draw is
+\begin{equation}
+ \mathbb E[\,|R_{t+1}^{\rm bad}|\mid A_t\,]
+   = \min(192,N_t)\frac{B_t}{N_t},
+ \label{eq:replay}
+\end{equation}
+with value zero at $N_t=0$. Fewer correct proposals can therefore slow the dilution of bad replay. The equation describes exposure. It says nothing by itself about the effect of a gradient update.
+
+\paragraph{State and archive.}
+Learner state includes weights, Adam moments and step counters. Cross the exposed ($E$) and same-age clean ($C$) states with both archives at discovery. For a mean post-discovery score $Y_{sa}$, the gain from replacing replay at an exposed learner is $Y_{EC}-Y_{EE}$, and at a clean learner it is $Y_{CC}-Y_{CE}$. Their difference measures interaction. The corresponding learner replacements are $Y_{CE}-Y_{EE}$ and $Y_{CC}-Y_{EC}$. These are total effects of the swaps, including future changes in what gets generated. The archive treatment includes quantity, composition and validity. Clean contemporaneous states are diagnostic controls unavailable to a single deployed run.
+
+\paragraph{Proposals.}
+Clone the pre-fault recipient and archive three times. Give each recipient proposals from a different frozen snapshot, taken at clean discovery, exposed discovery or the last pre-fault update. Use the corrected checker on the same prompt and sampling stream. Recipients train normally but their predictions never drive the next proposals. All tasks have one valid trace per prompt. A donor can therefore affect the recipient through which prompts produce valid examples, how often they do so, and any shortfalls. The contrast cannot isolate quantity from selection.
+
+\paragraph{Deployable actions.}
+Assume that the start of the incident is known at discovery. Revalidation checks every suspect admission again and keeps only passing rows. Quarantine excludes the entire suspect slice. Rollback restores the last clean pre-fault state and archive. It uses the first $D$ subsequent rounds to regenerate training data on the common future stream. A budget can expire during regeneration. The other fixed action is the reference patch.
+
+The adaptive rule samples up to 64 suspect admissions and 128 submissions from the last faulty round, including rejects. The corrected checker gives the sample invalid fraction $b$ and the one-update-lagged valid yield $v$, respectively. For an empty suspect archive, set $b=0$. Apply the first matching case,
+\begin{equation}
+ a(b,v)=
+ \begin{cases}
+ \text{rollback},& b\geq 0.50\text{ and }v<0.08,\\
+ \text{quarantine},& b\geq 0.45,\\
+ \text{revalidate},& b>0.12,\\
+ \text{patch},& \text{otherwise}.
+ \end{cases}
+ \label{eq:rule}
+\end{equation}
+Auditing is read-only and uses its own random stream. The rule thus inherits the selected arm's trajectory with additional charges. It never observes the evaluation panel.

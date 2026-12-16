@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Task & Fault & $EE$ & $EC$ & $CE$ & $CC$ & Interaction [95\% CI]\\
+\midrule
+\StudyExchangeRows
+\bottomrule
+\end{tabular}
+\caption{State by archive exchange at delay eight. The first letter specifies the learner and optimizer, the second the replay source. Cells are mean post-switch accuracy (\%). Interaction in points is $(EC-EE)-(CC-CE)$.}
+\label{tab:exchanges}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll rrr rrr r@{}}
+\toprule
+& & \multicolumn{3}{c}{Valid yield} & \multicolumn{3}{c}{Recipient accuracy} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Task & Fault & C & E & P & C & E & P & C$-$E interval\\
+\midrule
+\StudyDonorRows
+\bottomrule
+\end{tabular}
+\caption{Frozen clean (C), exposed (E) and pre-fault (P) donors. Yield is the percentage of attempts passing the corrected checker. Recipient accuracy averages 12 updates. Intervals are paired 95\% limits in points.}
+\label{tab:donors}
+\end{table}

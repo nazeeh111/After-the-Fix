@@ -1,0 +1,26 @@
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Task & Action & Target & Greedy & Unaff. & Long & Peak & Peak change \\
+\midrule
+\StudyRetentionRows
+\bottomrule
+\end{tabular}
+\caption{Endpoint performance after eight structured-fault rounds and twelve recovery rounds (\%). Clean is never exposed. Unaff.\ denotes unaffected prompts, Long denotes ten-step compositions, and Peak denotes the separate running-maximum task. Peak change is measured in points relative to the common pre-fault fork.}
+\label{tab:retention}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Task & Panel & Structured [95\% CI] & Random [95\% CI] \\
+\midrule
+\StudyRetentionDeltaRows
+\bottomrule
+\end{tabular}
+\caption{Patch minus same-age clean at the 12-round endpoint after late discovery. Positive values favor patching on the named panel. These paired differences in points measure fault-associated change in addition to any change under clean training.}
+\label{tab:retention-delta}
+\end{table}

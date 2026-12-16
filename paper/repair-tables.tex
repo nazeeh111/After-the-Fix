@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Task & Budget & Pilot best & Test best & Fixed & Rule & Rule $-$ fixed [95\% CI]\\
+\midrule
+\StudyPolicyRows
+\bottomrule
+\end{tabular}
+\caption{The pilot fixes the comparator before confirmation. Test best is the retrospective ranking among the four fixed actions. Fixed and rule scores are percentages. The final column gives paired percentage-point differences. The first row of each task averages 12 updates. The others compare endpoints under the cumulative cap, with checker prices 1, 0 and 5.}
+\label{tab:policy}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{5.1pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Task & Action & Matched & Capped & Extra & Repair & Total & $K$ & Slack\\
+\midrule
+\StudyCostsRows
+\bottomrule
+\end{tabular}
+\caption{Resource accounting at unit checker price. Matched is mean recovery accuracy (\%) and capped is last affordable accuracy (\%). Extra counts diagnostic and revalidation calls. Repair and total are full-horizon work in thousands of units. $K$ is the mean number of affordable recovery rounds and slack is unused allowance in thousands. Each seed averages both faults and delays.}
+\label{tab:costs}
+\end{table}

@@ -98,3 +98,23 @@ The number after `cost`, `used`, `slack`, `k` or `lost` is the price of one chec
 The [supplementary diagnostics](diagnostics.md) produce `deletion.csv` and `deletion_seeds.csv` for first-update replay tests, `discordance.csv` for paired binary outcomes, and `separate_caps.csv` and `separate_cap_seeds.csv` for nonexchangeable resource limits. The [additional cohort](replication.md) has its own pilot, lock, confirmation units and summary tables under `results/replication`. Its observations use the same storage schema but only the eight-round structured fault. It retains both archive sources, all three donors, the clean and persistent controls, patching and rollback.
 
 For swaps and transfers, `incident_gap` describes the exposed training history and `start_gap` describes the actual recipient before its first new update. The clean learner has zero start gap. Pre-fault recipients and rollback start at the fork's accuracy. Discovery status uses the historical gap for deployable actions and the recipient's initial gap for diagnostic arms. `maintained_from_start` uses the post-intervention state throughout. All twelve post-update contrasts are unaffected by this distinction.
+
+## Inventory and additional records
+
+The [receipt index](../results/inventory.csv) lists each data folder and its identity, observation count, endpoint fingerprint count and hashes. The checksum of a receipt binds the outcome file and both array bundles. Recalculate the index with `make data`. Folder counts include reused training pairs. Each planned comparison is computed within a single series.
+
+| Series | Training seeds | Distinct role |
+| --- | --- | --- |
+| `pilot` | 301–312 per task | Original variance pilot and fixed-action comparison |
+| `confirm` | 1001–1024, 2001–2024 | Main paired training trials |
+| `replication/pilot` | 301–312 per task | Reuse of the original pilot forks |
+| `replication/confirm` | 5001–5033, 6001–6040 | New pairs and disjoint evaluation panels |
+| `qwen` | 3001–3012, 4001–4012 | New training draws sharing a single frozen pretrained checkpoint |
+| `matched` | 7001–7024, 8001–8024 | New training pairs under jointly selected admissions |
+| `streams` | 1001–1024, 2001–2024 | Post-discovery interventions on the recorded main runs |
+
+The two ranges in a row give addition then routing. The development and calibration records are separate. The top-level files under `results/tables` describe only the main series. In the equal-count units, the recorded acceptance flag denotes eligibility for the joint selection pool. Only `chosen` rows actually entered the archive. The random side draws from incorrect attempts on the corresponding affected prompt. It can supply a bypass by chance.
+
+For `streams`, `predictions.npz` stores `coordinates` as context and correct-token pairs and `ptrue` as conditional probabilities in that order for each outcome row. The function `aft.streams.scoring` maps them to the affected panel. For a row with probability vector `q`, `q[inverse].prod(axis=1)` recovers all 1,024 trial probabilities. The score is their arithmetic mean. Each row in `fresh` and `history` uses the encoded origin `512 * absolute_round + attempt`, with -1 as padding. These IDs refer to the corresponding original patch or donor stream. Each terminal fingerprint includes weights, optimizer and retained admissions. Unmodified controls reuse the original state files. New treatment states are under names such as `shortcut.8.screen`, `random.8.placebo_0` or `shortcut.8.clean_thin_0`. Four subset draws are averaged per training pair.
+
+The underpowered and exploratory status of these additional checks applies even when the descriptive interval does not contain zero. The original study's primary family and the separately sized replication family use different corrections and are never pooled.
