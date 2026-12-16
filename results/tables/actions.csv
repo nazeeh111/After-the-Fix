@@ -1,0 +1,9 @@
+task,fault,delay,arm,patch,revalidate,quarantine,rollback
+add,shortcut,2,adaptive,1,22,1,0
+add,shortcut,8,adaptive,2,22,0,0
+add,random,2,adaptive,1,22,1,0
+add,random,8,adaptive,0,23,1,0
+route,shortcut,2,adaptive,0,1,9,14
+route,shortcut,8,adaptive,0,4,8,12
+route,random,2,adaptive,0,4,7,13
+route,random,8,adaptive,0,3,15,6

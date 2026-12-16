@@ -194,6 +194,16 @@ def mechanisms(root, out):
     finish(fig, out, "mechanisms")
 
 
+def cell_ink(tint, opacity):
+    # Compare text contrast after blending the cell over white.
+    color = 1 - opacity + np.array(mpl.colors.to_rgb(tint)) * opacity
+    linear = np.where(color <= 0.04045, color / 12.92, ((color + 0.055) / 1.055) ** 2.4)
+    luminance = float(linear @ np.array([0.2126, 0.7152, 0.0722]))
+    return (
+        "white" if 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.05 else "black"
+    )
+
+
 def recovery(root, out):
     """Count first confirmations and terminal status without obscuring ties."""
     rows = read(root / "recovery.csv")
@@ -298,7 +308,7 @@ def recovery(root, out):
                         fontsize=7.4,
                         ha="center",
                         va="center",
-                        color="white" if opacity > 0.69 else INK,
+                        color=cell_ink(tint, opacity),
                         weight="bold" if j == 3 else "normal",
                     )
     finish(fig, out, "recovery")
