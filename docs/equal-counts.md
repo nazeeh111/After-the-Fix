@@ -1,0 +1,11 @@
+# Exploratory check at equal invalid counts
+
+The development calibration worked as specified. The held-out routing series still admitted more invalid examples under the structured checker. This additional experiment was designed after that observation. The original assignments, cohorts, estimates and inferential claims remain unchanged. We do not post-match the original results.
+
+Run 24 new training seeds from 7001 for addition and 8001 for routing. Keep the same architectures, supervised and clean prefix, two attempts per prompt, eight exposure rounds, sampling streams, twelve post-patch updates, original test questions, and the same clean-relative score. Compare the two exposed policies under a deliberately coupled admission experiment.
+
+Within each prompt, form pairs of correct traces and, separately, pairs of incorrect traces. For correct pairs, both branches must have a passing proposal. For incorrect pairs, the structured branch must generate the task's bypass and the random branch must generate an incorrect trace on that prompt. Pair eligible proposals without replacement in random order on each side. The random side does not use its own bypass flag. It can still supply a bypass by chance. Uniformly select at most 128 pairs across the round. Both archives receive corresponding rows in the same order. Retain every unfilled slot. Replay the same historical row positions on both sides.
+
+This fixes the number, age, validity and question of each paired admission and replay draw during exposure. The correct traces in a pair have identical content. The two invalid traces can differ. No trace is supplied by the scorer or copied from one model to the other. At correction keep both archives intact and resume the ordinary independent training loop, without any pairing constraint on admissions. The common random numbers for decoding and prompt generation remain in effect.
+
+Report the signed difference of mean deficits and descriptive paired 95% intervals together with invalid rates, distinct erroneous outputs, and shortfalls. No independent sample-size guarantee applies. The coupled selection changes the training distribution and reduces the contrast between error types when the two attempts give little choice. This is an additional check on content at fixed counts, separate from the operational random-verifier comparison.
