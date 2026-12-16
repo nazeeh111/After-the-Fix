@@ -195,53 +195,112 @@ def mechanisms(root, out):
 
 
 def recovery(root, out):
+    """Count first confirmations and terminal status without obscuring ties."""
     rows = read(root / "recovery.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(6.47, 2.56), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.092, bottom=0.217, right=0.974, top=0.746, wspace=0.105)
-    for i, (task, title) in enumerate(TASKS.items()):
-        ax = axs[i]
-        ax.set_title(title, pad=6)
-        ax.grid(axis="y", color=GRID, lw=0.5)
-        ax.set_axisbelow(True)
-        for arm, label, color, style, marker in [
-            ("patch", "Patch", INK, "-", "o"),
-            ("revalidate", "Revalidate", TEAL, "--", "^"),
-            ("quarantine", "Quarantine", INDIGO, "-.", "s"),
-            ("rollback", "Rollback", RUST, ":", "D"),
-        ]:
-            y = [
-                r
-                for r in rows
-                if (r["task"], r["arm"], r["delay"], r["fault"])
-                == (task, arm, "8", "shortcut")
-            ]
-            if len(y) != 10:
-                raise ValueError("missing time bins")
-            ax.step(
-                [2] + [int(r["k"]) for r in y],
-                [0] + [100 * int(r["confirmed_by"]) / int(r["n"]) for r in y],
-                where="post",
-                color=color,
-                ls=style,
-                lw=1.35,
-                label=label,
-                marker=marker,
-                ms=2.8,
-                mfc="white",
-                mew=0.8,
+    bins = {
+        (r["task"], r["fault"], int(r["delay"]), r["arm"], int(r["k"])): int(
+            r["confirmed_by"]
+        )
+        for r in rows
+    }
+    stats = {
+        (r["task"], r["fault"], int(r["delay"]), r["arm"]): r
+        for r in read(root / "branches.csv")
+    }
+    fig, axis = plt.subplots(figsize=(6.47, 5.3))
+    fig.subplots_adjust(left=0.015, right=0.985, bottom=0.015, top=0.99)
+    axis.set_xlim(-4.85, 12.85)
+    axis.set_ylim(23.35, -2.15)
+    axis.set_axis_off()
+    names = {
+        "patch": "Patch",
+        "revalidate": "Revalidate",
+        "quarantine": "Quarantine",
+        "rollback": "Rollback",
+        "adaptive": "Audit rule",
+    }
+    fields = ["In", "By 3", "By 6", "By 12", "End", "Miss"]
+    for offset, label in [(0, "Shortcut fault"), (6.65, "Random fault")]:
+        axis.text(
+            offset + 3,
+            -1.48,
+            label,
+            ha="center",
+            va="center",
+            fontsize=9,
+            weight="bold",
+        )
+        for j, field in enumerate(fields):
+            axis.text(
+                offset + j + 0.5,
+                -0.39,
+                field,
+                ha="center",
+                va="center",
+                fontsize=7.6,
+                weight="bold",
             )
-        ax.set_xlim(2, 12.22)
-        ax.set_ylim(-3, 103)
-        ax.set_xticks([3, 6, 9, 12])
-        ax.set_yticks([0, 25, 50, 75, 100])
-    axs[0].set_ylabel("Seeds confirmed (%)")
-    fig.legend(
-        *axs[0].get_legend_handles_labels(),
-        loc="upper center",
-        ncol=4,
-        bbox_to_anchor=(0.52, 1.01),
-    )
-    fig.text(0.534, 0.045, "Updates since discovery", ha="center")
+    for idx, (task, d) in enumerate(
+        (("add", 2), ("add", 8), ("route", 2), ("route", 8))
+    ):
+        base = idx * 5.87 + 0.14
+        axis.plot([-4.7, 12.67], [base, base], lw=0.55, color="#9CAFB9")
+        axis.text(
+            -4.75,
+            base + 0.53,
+            TASKS[task],
+            fontsize=7.5,
+            weight="bold",
+            ha="left",
+            va="center",
+        )
+        axis.text(
+            -4.75,
+            base + 1.51,
+            f"{d} rounds",
+            fontsize=7.1,
+            color="#445565",
+            ha="left",
+            va="center",
+        )
+        for i, (arm, title) in enumerate(names.items()):
+            y = base + i + 0.53
+            axis.text(-0.22, y, title, fontsize=7.5, ha="right", va="center")
+            for left, fault in [(0, "shortcut"), (6.65, "random")]:
+                key = (task, fault, d, arm)
+                row = stats[key]
+                denom = int(row["n"])
+                vals = [
+                    int(row["in_at_discovery"]),
+                    bins[key + (3,)],
+                    bins[key + (6,)],
+                    bins[key + (12,)],
+                    int(row["terminal"]),
+                    int(row["nonrecovery"]),
+                ]
+                for j, v in enumerate(vals):
+                    tint = "#b24713" if j == 5 else TEAL
+                    opacity = 0.04 + 0.88 * v / denom
+                    axis.add_patch(
+                        plt.Rectangle(
+                            (left + j + 0.015, y - 0.48),
+                            0.96,
+                            0.96,
+                            facecolor=tint,
+                            alpha=opacity,
+                            edgecolor="none",
+                        )
+                    )
+                    axis.text(
+                        left + j + 0.5,
+                        y,
+                        str(v),
+                        fontsize=7.4,
+                        ha="center",
+                        va="center",
+                        color="white" if opacity > 0.69 else INK,
+                        weight="bold" if j == 3 else "normal",
+                    )
     finish(fig, out, "recovery")
 
 
