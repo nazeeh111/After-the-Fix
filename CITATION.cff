@@ -5,6 +5,7 @@ title: "Recovery after verifier repair in recursive self-training"
 authors:
   - family-names: "Abdul-Hadi"
     given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
 repository-code: "https://github.com/nazeeh111/After-the-Fix"
 url: "https://github.com/nazeeh111/After-the-Fix"
 license: MIT
@@ -14,3 +15,10 @@ keywords:
   - verifier repair
   - experience replay
   - paired experiments
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25341562"
+    description: "Zenodo version DOI: Recovery after verifier repair in recursive self-training"
+  - type: doi
+    value: "10.5281/zenodo.25341561"
+    description: "Zenodo concept DOI: Recovery after verifier repair in recursive self-training"
